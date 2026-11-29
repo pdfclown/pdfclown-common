@@ -149,7 +149,7 @@ pdfclown-common-base instead)</description>
       be pdfclown-common-deps).
     -->
     <apiguardian.version>1.1.2</apiguardian.version>
-    <approvaltests.version>31.0.0</approvaltests.version>
+    <approvaltests.version>31.3.0</approvaltests.version>
     <assertj.version>3.27.7</assertj.version>
     <bytebuddy.version>1.18.17</bytebuddy.version>
     <classgraph.version>4.8.200</classgraph.version>
