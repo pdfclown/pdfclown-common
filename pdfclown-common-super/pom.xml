@@ -167,7 +167,7 @@ pdfclown-common-base instead)</description>
     <jspecify.version>1.0.1</jspecify.version>
     <junit.version>6.1.3</junit.version>
     <log4j.version>2.26.1</log4j.version>
-    <mockito.version>5.24.0</mockito.version>
+    <mockito.version>5.25.0</mockito.version>
     <org.osgi.annotation.versioning.version>1.1.2</org.osgi.annotation.versioning.version>
     <!-- NOTE: Because of cyclic dependency between `pdfclown-common-*` modules and their own build
       toolchain, the former cannot be referenced directly by the latter; as a workaround, the
