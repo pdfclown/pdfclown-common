@@ -241,9 +241,9 @@ class ObjectsTest extends BaseTest {
           .collect(Collectors.toCollection(ArrayList::new)));
 
   @Test
-  void elseGet() {
+  void elseGetOrNull() {
     COMBINATION.verify(
-        (obj, supplier) -> Objects.elseGet(obj, supplier),
+        (obj, supplier) -> Objects.elseGetOrNull(obj, supplier),
         List.of("obj", "supplier"),
         // obj
         FunctionsTest.OBJS,
@@ -526,10 +526,10 @@ class ObjectsTest extends BaseTest {
 
   @Test
   @SuppressWarnings("FloatingPointLiteralPrecision")
-  void toStringStable() {
+  void toStableString() {
     COMBINATION
         .verify(
-            (obj) -> Objects.toStringStable(obj),
+            (obj) -> Objects.toStableString(obj),
             List.of("obj"),
             // obj
             asList(

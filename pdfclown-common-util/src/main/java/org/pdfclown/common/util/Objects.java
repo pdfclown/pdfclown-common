@@ -106,6 +106,96 @@ import org.pdfclown.common.util.stream.Streams;
 
 /**
  * Object utilities.
+ * <h4>Features</h4>
+ * <ul>
+ * <li>object representation in string form:
+ * <ul>
+ * <li>{@link #toQualifiedString(Object) toQualifiedString}</li>
+ * <li>{@link #toSqnQualifiedString(Object) toSqnQualifiedString}</li>
+ * <li>{@link #toStableString(Object) toStableString}</li>
+ * <li>{@link #toStringWithProperties(Object, String, Object) toStringWithProperties}</li>
+ * <li>{@link #toStringWithValues(Object, Object) toStringWithValues}</li>
+ * </ul>
+ * </li>
+ * <li>object representation in literal form:
+ * <ul>
+ * <li>{@link #basicLiteral(Object) basicLiteral}</li>
+ * <li>{@link #deepLiteral(Object) deepLiteral}</li>
+ * <li>{@link #literal(Object) literal}</li>
+ * <li>{@link #parseLiteral(String) parseLiteral}</li>
+ * <li>{@link #stableLiteral(Object) stableLiteral}</li>
+ * <li>{@link #textLiteral(Object) textLiteral}</li>
+ * </ul>
+ * </li>
+ * <li>object handling:
+ * <ul>
+ * <li>{@link #clone(Cloneable) clone}</li>
+ * <li>{@link #closeQuietly(AutoCloseable) closeQuietly}</li>
+ * <li>{@link #tryCast(Object, Class) tryCast}</li>
+ * <li>{@link #xcast(Object) xcast}</li>
+ * <li>{@link #xflat(Object) xflat}</li>
+ * <li>{@link #xinstanceof(Object, Class) xinstanceof}</li>
+ * </ul>
+ * </li>
+ * <li>object comparison:
+ * <ul>
+ * <li>{@link #anyThat(Object, BiPredicate, Object) anyThat}</li>
+ * <li>{@link #deepEquals(Object, Object, Class, Function, boolean) deepEquals}</li>
+ * <li>{@link #deepEqualsRef(Object, Object, Class, Function, boolean) deepEqualsRef}</li>
+ * <li>{@link #equalsAny(Object, Object, Object) equalsAny}</li>
+ * <li>{@link #isSame(Object, Object) isSame}</li>
+ * </ul>
+ * </li>
+ * <li>object nullness:
+ * <ul>
+ * <li>{@link #elseGetOrNull(Object, Supplier) elseGetOrNull}</li>
+ * <li>{@link #nonNull(Object) nonNull}</li>
+ * <li>{@link #opt(Object) opt}</li>
+ * </ul>
+ * </li>
+ * <li>resource resolution:
+ * <ul>
+ * <li>{@link #findResource(String, Object) findResource}</li>
+ * <li>{@link #findResourceStream(String, Object) findResourceStream}</li>
+ * <li>{@link #resource(String, Object) resource}</li>
+ * <li>{@link #resourceStream(String, Object) resourceStream}</li>
+ * </ul>
+ * </li>
+ * <li>type representation in string form:
+ * <ul>
+ * <li>{@link #fqn(Object) fqn}</li>
+ * <li>{@link #fqnd(Object) fqnd}</li>
+ * <li>{@link #pkg(Object) pkg}</li>
+ * <li>{@link #sfqn(Object) sfqn}</li>
+ * <li>{@link #sfqnd(Object) sfqnd}</li>
+ * <li>{@link #simpleName(Object) simpleName}</li>
+ * <li>{@link #sqn(Object) sqn}</li>
+ * <li>{@link #sqnd(Object) sqnd}</li>
+ * </ul>
+ * </li>
+ * <li>type resolution:
+ * <ul>
+ * <li>{@link #asType(Object) asType}</li>
+ * <li>{@link #asTopLevelType(Object) asTopLevelType}</li>
+ * <li>{@link #enclosingTypes(Class, boolean)}</li>
+ * <li>{@link #init(Class) init}</li>
+ * <li>{@link #isBasic(Object) isBasic}</li>
+ * <li>{@link #isSameType(Object, Object) isSameType}</li>
+ * <li>{@link #loader(Object) loader}</li>
+ * <li>{@link #subTypes(Class, ScanResult) subTypes}</li>
+ * <li>{@link #superTypes(Class) superTypes}</li>
+ * <li>{@link #tryInit(Class) tryInit}</li>
+ * <li>{@link #tryType(String) tryType}</li>
+ * <li>{@link #type(Object) type}</li>
+ * <li>{@link #types(ClassLoader) types}</li>
+ * </ul>
+ * </li>
+ * <li>miscellaneous:
+ * <ul>
+ * <li>{@link #found(int) found}</li>
+ * </ul>
+ * </li>
+ * </ul>
  *
  * @author Stefano Chizzolini
  */
@@ -550,7 +640,7 @@ public final class Objects {
    * @see java.util.Objects#requireNonNullElse(Object, Object)
    * @see java.util.Objects#requireNonNullElseGet(Object, Supplier)
    */
-  public static <T> @Nullable T elseGet(@Nullable T obj,
+  public static <T> @Nullable T elseGetOrNull(@Nullable T obj,
       Supplier<? extends @Nullable T> defaultSupplier) {
     return obj != null ? obj : defaultSupplier.get();
   }
@@ -1552,14 +1642,14 @@ public final class Objects {
    *
    * @apiNote Useful for test reproducibility.
    */
-  public static String toStringStable(@Nullable Object obj) {
+  public static String toStableString(@Nullable Object obj) {
     if (obj == null)
       return NULL;
     else if (obj instanceof Number n)
       return FORMATTER__STABLE_DECIMAL.get().apply(n);
     else if (obj instanceof Collection<?> c) {
       var stream = c.stream()
-          .map(Objects::toStringStable);
+          .map(Objects::toStableString);
       if (c instanceof Set<?>) {
         stream = stream.sorted();
       }
@@ -1567,12 +1657,12 @@ public final class Objects {
           .collect(joining(S + COMMA + SPACE, S + SQUARE_BRACKET_OPEN, S + SQUARE_BRACKET_CLOSE));
     } else if (obj instanceof Map<?, ?> m)
       return m.entrySet().stream()
-          .map($ -> toStringStable($.getKey()) + EQUAL + toStringStable($.getValue()))
+          .map($ -> toStableString($.getKey()) + EQUAL + toStableString($.getValue()))
           .sorted()
           .collect(joining(S + COMMA + SPACE, S + CURLY_BRACE_OPEN, S + CURLY_BRACE_CLOSE));
     else if (obj.getClass().isArray())
       return Streams.fromArray(obj)
-          .map(Objects::toStringStable)
+          .map(Objects::toStableString)
           .collect(joining(S + COMMA + SPACE, S + SQUARE_BRACKET_OPEN, S + SQUARE_BRACKET_CLOSE));
     else
       return PATTERN__TO_STRING_OBJID.matcher(obj.toString()).replaceAll(EMPTY);
