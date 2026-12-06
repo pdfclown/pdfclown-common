@@ -55,7 +55,7 @@ import org.pdfclown.common.build.system.ProjectDirId;
  * alternative to test-jar packaging (useful in case of large files which are only consumed
  * locally).
  * </p>
- * <table border="1">
+ * <table>
  * <caption>Name case summary (based on Maven's Standard Directory Layout [*])</caption>
  * <tr>
  * <th>Name case</th>
