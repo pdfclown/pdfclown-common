@@ -648,7 +648,6 @@ pdfclown-common-base instead)</description>
           <artifactId>flatten-maven-plugin</artifactId>
           <version>${flatten-maven-plugin.version}</version>
           <configuration>
-            <outputDirectory>${project.build.directory}</outputDirectory>
             <updatePomFile>true</updatePomFile>
           </configuration>
           <executions>
