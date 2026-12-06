@@ -17,10 +17,10 @@
 
   Nodes from the dependency resource are simply copied, unless they match a patch template.
 
-  BaseFile: https://github.com/checkstyle/checkstyle/blob/7d9e9489b58531edd4447503f694a5bd4f475209/src/main/resources/google_checks.xml
+  BaseFile: https://github.com/checkstyle/checkstyle/blob/6c57994ee197637a7ce0379f6c6654fd1b6a72b8/src/main/resources/google_checks.xml
 
   HISTORY (format: <`BaseFile` commit SHA> (<`com.puppycrawl.tools:checkstyle` version>, <year>)):
-  - ebb7998 (14.3.0-14.4.0, 2026): current patch
+  - ebb7998 (14.3.0-14.5.0, 2026): current patch
   - 1d29e97 (10.2, 2022): initial patch
 
   MAINTENANCE: In order to work properly, anytime `com.puppycrawl.tools:checkstyle` version is
@@ -59,7 +59,7 @@
 
       SPDX-License-Identifier: MIT-0
 
-      BaseFile: https://github.com/checkstyle/checkstyle/blob/7d9e9489b58531edd4447503f694a5bd4f475209/src/main/resources/google_checks.xml
+      BaseFile: https://github.com/checkstyle/checkstyle/blob/6c57994ee197637a7ce0379f6c6654fd1b6a72b8/src/main/resources/google_checks.xml
 
       Changes: patched with pdfClown Common's custom settings (see [CUSTOM] tags).
       <!-- @formatter:on -->
