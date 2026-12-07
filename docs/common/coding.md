@@ -32,7 +32,7 @@ Consequently, *`equals` and `hashcode` methods MUST be overridden if and only if
 
 ### Events
 
-- **Observer pattern**, implemented through [`org.pdfclown.common.util.Listener`](https://javadoc.io/doc/org.pdfclown/pdfclown-common-util/0.8.0/org/pdfclown/common/util/Listener.html). Its event methods MUST be prefixed by `on`, and suffixed by `Begin`/`End` in case both the beginning and the ending of an event are to be notified. The observed class MUST implement [`org.pdfclown.common.util.Listenable`](https://javadoc.io/doc/org.pdfclown/pdfclown-common-util/0.8.0/org/pdfclown/common/util/Listenable.html) and define a protected `fire` method to notify events to listeners, like so:
+- **Observer pattern**, implemented through [`org.pdfclown.common.util.Listener`](https://javadoc.io/doc/org.pdfclown/pdfclown-common-util/0.9.0/org/pdfclown/common/util/Listener.html). Its event methods MUST be prefixed by `on`, and suffixed by `Begin`/`End` in case both the beginning and the ending of an event are to be notified. The observed class MUST implement [`org.pdfclown.common.util.Listenable`](https://javadoc.io/doc/org.pdfclown/pdfclown-common-util/0.9.0/org/pdfclown/common/util/Listenable.html) and define a protected `fire` method to notify events to listeners, like so:
 
   ```java
   /**

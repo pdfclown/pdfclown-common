@@ -232,13 +232,13 @@ This document describes how to set up your development environment to build and 
 </table>
 
 > [!TIP]
-> **Test resources** are automatically managed by the testing harness ([pdfclown-common-build](https://javadoc.io/doc/org.pdfclown/pdfclown-common-build/0.8.0/org/pdfclown/common/build/test/package-summary.html)). In case of test failures:
+> **Test resources** are automatically managed by the testing harness ([pdfclown-common-build](https://javadoc.io/doc/org.pdfclown/pdfclown-common-build/0.9.0/org/pdfclown/common/build/test/package-summary.html)). In case of test failures:
 >
-> 1. **evaluate the differences between actual results and expected ones**: besides the standard JUnit messages, several ([`org.pdfclown.common.build.test.assertion.Verifier`](https://javadoc.io/doc/org.pdfclown/pdfclown-common-build/0.8.0/org/pdfclown/common/build/test/assertion/Verifier.html)-based) unit test results can be inspected for comparison via diff dialogs:
+> 1. **evaluate the differences between actual results and expected ones**: besides the standard JUnit messages, several ([`org.pdfclown.common.build.test.assertion.Verifier`](https://javadoc.io/doc/org.pdfclown/pdfclown-common-build/0.9.0/org/pdfclown/common/build/test/assertion/Verifier.html)-based) unit test results can be inspected for comparison via diff dialogs:
 >    ```shell
 >    ./mvnw test -Dtest.reporter.enabled
 >    ```
->    while several ([`org.pdfclown.common.build.test.assertion.Asserter`](https://javadoc.io/doc/org.pdfclown/pdfclown-common-build/0.8.0/org/pdfclown/common/build/test/assertion/Asserter.html)-based) integration tests report failure details in `%MODULE%/target/test-logs/pdfclown/assertion.log`, along with instructions to resolve them
+>    while several ([`org.pdfclown.common.build.test.assertion.Asserter`](https://javadoc.io/doc/org.pdfclown/pdfclown-common-build/0.9.0/org/pdfclown/common/build/test/assertion/Asserter.html)-based) integration tests report failure details in `%MODULE%/target/test-logs/pdfclown/assertion.log`, along with instructions to resolve them
 > 2. in case of false positive (that is, valid differences caused by actual changes in the codebase), **update expected test resources**:
 >    - **manually**, using diff dialogs in case of `Verifier`-based unit tests (see here above)
 >    - **automatically**, using `test.expected.update` system property, like so:
