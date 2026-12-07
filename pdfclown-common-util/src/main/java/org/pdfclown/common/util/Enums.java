@@ -16,6 +16,8 @@ import static java.util.Objects.requireNonNull;
 import static org.pdfclown.common.util.Exceptions.wrongArg;
 import static org.pdfclown.common.util.Objects.nonNull;
 
+import java.util.Collections;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -44,6 +46,17 @@ import org.jspecify.annotations.Nullable;
  */
 public final class Enums {
   private static final Map<Class<?>, Map<?, ?>> values = new HashMap<>();
+
+  /**
+   * Converts the given constants to the corresponding set.
+   */
+  @SafeVarargs
+  @SuppressWarnings("varargs")
+  public static <E extends Enum<E>> EnumSet<E> enumSet(Class<E> type, E... values) {
+    var ret = EnumSet.noneOf(type);
+    Collections.addAll(ret, values);
+    return ret;
+  }
 
   /**
    * Gets the constant matching the code.
