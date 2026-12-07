@@ -16,7 +16,9 @@ import static javax.measure.MetricPrefix.CENTI;
 import static javax.measure.MetricPrefix.HECTO;
 import static javax.measure.MetricPrefix.KILO;
 import static javax.measure.MetricPrefix.MEGA;
+import static javax.measure.MetricPrefix.MICRO;
 import static javax.measure.MetricPrefix.MILLI;
+import static javax.measure.MetricPrefix.NANO;
 import static org.pdfclown.common.util.Conditions.requireType;
 import static org.pdfclown.common.util.Exceptions.unsupported;
 import static org.pdfclown.common.util.Exceptions.wrongArg;
@@ -34,6 +36,7 @@ import javax.measure.Unit;
 import javax.measure.UnitConverter;
 import javax.measure.quantity.Angle;
 import javax.measure.quantity.Area;
+import javax.measure.quantity.Dimensionless;
 import javax.measure.quantity.Frequency;
 import javax.measure.quantity.Length;
 import javax.measure.quantity.Temperature;
@@ -72,6 +75,12 @@ public class Units extends AbstractSystemOfUnits {
   public static final XtUnit<Length> METRE = addBaseUnit(Length.class,
       tech.units.indriya.unit.Units.METRE);
   /**
+   * Millimetre (<a href="https://en.wikipedia.org/wiki/International_System_of_Units">SI</a>
+   * derived unit, 10^-3).
+   */
+  public static final XtUnit<Length> MILLIMETRE = addUnit(MILLI(METRE),
+      "Millimetre");
+  /**
    * Centimetre (<a href="https://en.wikipedia.org/wiki/International_System_of_Units">SI</a>
    * derived unit, 10^-2).
    */
@@ -83,12 +92,6 @@ public class Units extends AbstractSystemOfUnits {
    */
   public static final XtUnit<Length> KILOMETRE = addUnit(KILO(METRE),
       "Kilometre");
-  /**
-   * Millimetre (<a href="https://en.wikipedia.org/wiki/International_System_of_Units">SI</a>
-   * derived unit, 10^-3).
-   */
-  public static final XtUnit<Length> MILLIMETRE = addUnit(MILLI(METRE),
-      "Millimetre");
 
   //
   // IMPERIAL SYSTEM -------------------------------------------------------------------------------
@@ -104,11 +107,6 @@ public class Units extends AbstractSystemOfUnits {
   public static final XtUnit<Length> FOOT = addUnit(INCH.multiply(12),
       "Foot", "ft");
   /**
-   * Nautical mile (<a href="https://en.wikipedia.org/wiki/Imperial_units">Imperial</a> unit).
-   */
-  public static final XtUnit<Length> NAUTICAL_MILE = addUnit(METRE.multiply(1_852),
-      "Nautical mile", "M");
-  /**
    * <a href="https://en.wikipedia.org/wiki/United_States_customary_units#US_survey_units">US
    * Survey</a> foot (historical, deprecated).
    */
@@ -122,8 +120,13 @@ public class Units extends AbstractSystemOfUnits {
   /**
    * Statute mile (<a href="https://en.wikipedia.org/wiki/Imperial_units">Imperial</a> unit).
    */
-  public static final XtUnit<Length> MILE = addUnit(YARD.multiply(1760),
+  public static final XtUnit<Length> MILE = addUnit(YARD.multiply(1_760),
       "Mile", "mi");
+  /**
+   * Nautical mile (<a href="https://en.wikipedia.org/wiki/Imperial_units">Imperial</a> unit).
+   */
+  public static final XtUnit<Length> NAUTICAL_MILE = addUnit(METRE.multiply(1_852),
+      "Nautical mile", "M");
 
   //
   // OTHER UNITS -----------------------------------------------------------------------------------
@@ -158,6 +161,12 @@ public class Units extends AbstractSystemOfUnits {
   public static final XtUnit<Area> SQUARE_METRE = defaultUnit(Area.class, addUnit(area(METRE),
       "Square metre"));
   /**
+   * Square millimetre (<a href="https://en.wikipedia.org/wiki/SI_derived_unit">SI derived unit</a>,
+   * 10^-6).
+   */
+  public static final XtUnit<Area> SQUARE_MILLIMETRE = addUnit(area(MILLIMETRE),
+      "Square millimetre");
+  /**
    * Square centimetre (<a href="https://en.wikipedia.org/wiki/SI_derived_unit">SI derived unit</a>,
    * 10^-4).
    */
@@ -169,36 +178,20 @@ public class Units extends AbstractSystemOfUnits {
    */
   public static final XtUnit<Area> SQUARE_KILOMETRE = addUnit(area(KILOMETRE),
       "Square kilometre");
-  /**
-   * Square millimetre (<a href="https://en.wikipedia.org/wiki/SI_derived_unit">SI derived unit</a>,
-   * 10^-6).
-   */
-  public static final XtUnit<Area> SQUARE_MILLIMETRE = addUnit(area(MILLIMETRE),
-      "Square millimetre");
 
   //
   // IMPERIAL SYSTEM -------------------------------------------------------------------------------
   //
-  /**
-   * Square foot (<a href="https://en.wikipedia.org/wiki/Imperial_units">Imperial</a> unit).
-   */
-  public static final XtUnit<Area> SQUARE_FOOT = addUnit(area(FOOT),
-      "Square foot", "ft²");
   /**
    * Square inch (<a href="https://en.wikipedia.org/wiki/Imperial_units">Imperial</a> unit).
    */
   public static final XtUnit<Area> SQUARE_INCH = addUnit(area(INCH),
       "Square inch", "in²");
   /**
-   * Square statute mile (<a href="https://en.wikipedia.org/wiki/Imperial_units">Imperial</a> unit).
+   * Square foot (<a href="https://en.wikipedia.org/wiki/Imperial_units">Imperial</a> unit).
    */
-  public static final XtUnit<Area> SQUARE_MILE = addUnit(area(MILE),
-      "Square mile", "mi²");
-  /**
-   * Square yard (<a href="https://en.wikipedia.org/wiki/Imperial_units">Imperial</a> unit).
-   */
-  public static final XtUnit<Area> SQUARE_YARD = addUnit(area(YARD),
-      "Square yard", "yd²");
+  public static final XtUnit<Area> SQUARE_FOOT = addUnit(area(FOOT),
+      "Square foot", "ft²");
   /**
    * <a href="https://en.wikipedia.org/wiki/United_States_customary_units#US_survey_units">US
    * Survey</a> square foot (historical, deprecated).
@@ -206,11 +199,21 @@ public class Units extends AbstractSystemOfUnits {
   public static final XtUnit<Area> US_SURVEY_SQUARE_FOOT = addUnit(area(US_SURVEY_FOOT),
       "US survey square foot", "ft²");
   /**
+   * Square yard (<a href="https://en.wikipedia.org/wiki/Imperial_units">Imperial</a> unit).
+   */
+  public static final XtUnit<Area> SQUARE_YARD = addUnit(area(YARD),
+      "Square yard", "yd²");
+  /**
    * <a href="https://en.wikipedia.org/wiki/Acre">Acre</a>
    * (<a href="https://en.wikipedia.org/wiki/Imperial_units">Imperial</a> unit).
    */
   public static final XtUnit<Area> ACRE = addUnit(SQUARE_YARD.multiply(4_840),
       "Acre", "ac");
+  /**
+   * Square statute mile (<a href="https://en.wikipedia.org/wiki/Imperial_units">Imperial</a> unit).
+   */
+  public static final XtUnit<Area> SQUARE_MILE = addUnit(area(MILE),
+      "Square mile", "mi²");
 
   //
   // OTHER UNITS -----------------------------------------------------------------------------------
@@ -279,11 +282,17 @@ public class Units extends AbstractSystemOfUnits {
   public static final XtUnit<Time> SECOND = addBaseUnit(Time.class,
       tech.units.indriya.unit.Units.SECOND);
   /**
-   * Kilosecond (<a href="https://en.wikipedia.org/wiki/International_System_of_Units">SI</a>
-   * derived unit, 10^3).
+   * Nanosecond (<a href="https://en.wikipedia.org/wiki/International_System_of_Units">SI</a>
+   * derived unit, 10^-9).
    */
-  public static final XtUnit<Time> KILOSECOND = addUnit(KILO(SECOND),
-      "Kilosecond");
+  public static final XtUnit<Time> NANOSECOND = addUnit(NANO(SECOND),
+      "Nanosecond");
+  /**
+   * Microsecond (<a href="https://en.wikipedia.org/wiki/International_System_of_Units">SI</a>
+   * derived unit, 10^-6).
+   */
+  public static final XtUnit<Time> MICROSECOND = addUnit(MICRO(SECOND),
+      "Microsecond");
   /**
    * Millisecond (<a href="https://en.wikipedia.org/wiki/International_System_of_Units">SI</a>
    * derived unit, 10^-3).
@@ -322,6 +331,13 @@ public class Units extends AbstractSystemOfUnits {
   public static final XtUnit<Frequency> HERTZ = defaultUnit(Frequency.class, addUnit(
       tech.units.indriya.unit.Units.HERTZ));
   /**
+   * <a href="https://en.wikipedia.org/wiki/Hertz">Millihertz</a>
+   * (<a href="https://en.wikipedia.org/wiki/International_System_of_Units">SI</a> derived unit,
+   * 10^-3).
+   */
+  public static final XtUnit<Frequency> MILLIHERTZ = addUnit(MILLI(HERTZ),
+      "Millihertz");
+  /**
    * <a href="https://en.wikipedia.org/wiki/Hertz">Kilohertz</a>
    * (<a href="https://en.wikipedia.org/wiki/International_System_of_Units">SI</a> derived unit,
    * 10^3).
@@ -335,13 +351,6 @@ public class Units extends AbstractSystemOfUnits {
    */
   public static final XtUnit<Frequency> MEGAHERTZ = addUnit(MEGA(HERTZ),
       "Megahertz");
-  /**
-   * <a href="https://en.wikipedia.org/wiki/Hertz">Millihertz</a>
-   * (<a href="https://en.wikipedia.org/wiki/International_System_of_Units">SI</a> derived unit,
-   * 10^-3).
-   */
-  public static final XtUnit<Frequency> MILLIHERTZ = addUnit(MILLI(HERTZ),
-      "Millihertz");
 
   //
   // ----------------------------------------- TEMPERATURE -----------------------------------------
@@ -369,6 +378,14 @@ public class Units extends AbstractSystemOfUnits {
   public static final XtUnit<Temperature> FAHRENHEIT = addUnit(
       new TransformedUnit<>("°F", "Fahrenheit", Units.KELVIN, MultiplyConverter
           .ofRational(5, 9).concatenate(new AddConverter(459.67))));
+
+  //
+  // ---------------------------------------- DIMENSIONLESS ----------------------------------------
+  //
+
+  public static final XtUnit<Dimensionless> NUMBER = XtUnit.of(AbstractUnit.ONE);
+  public static final XtUnit<Dimensionless> PERCENT = addUnit(
+      tech.units.indriya.unit.Units.PERCENT);
 
   //
   // -----------------------------------------------------------------------------------------------
@@ -485,12 +502,12 @@ public class Units extends AbstractSystemOfUnits {
    *
    * @return {@code null}, if {@code unit} is associated to an unknown quantity type.
    */
-  @SuppressWarnings("rawtypes")
-  public static @Nullable Class<? extends Quantity> getQuantityType(Unit<?> unit) {
+  @SuppressWarnings("rawtypes" /* DO NOT REMOVE */)
+  public static <Q extends Quantity<Q>> @Nullable Class<Q> getQuantityType(Unit<Q> unit) {
     var systemUnit = unit.getSystemUnit();
     for (var entry : INSTANCE.quantityToUnit.entrySet()) {
       if (systemUnit.equals(entry.getValue()))
-        return entry.getKey();
+        return (Class<Q>) entry.getKey();
     }
     return null;
   }

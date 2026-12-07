@@ -28,6 +28,7 @@ import javax.measure.UnitConverter;
 import org.jspecify.annotations.Nullable;
 import org.pdfclown.common.util.annot.Immutable;
 import tech.units.indriya.AbstractUnit;
+import tech.units.indriya.quantity.Quantities;
 
 /**
  * Extended {@linkplain Unit measurement unit}.
@@ -101,6 +102,13 @@ public class XtUnit<Q extends Quantity<Q>> extends AbstractUnit<Q> {
     return source.getConverterTo(base).convert(sourceValue);
   }
 
+  /**
+   * Creates the quantity corresponding to a value in this unit.
+   */
+  public Quantity<Q> get(Number value) {
+    return Quantities.getQuantity(value, this);
+  }
+
   @Override
   public Map<? extends Unit<?>, Integer> getBaseUnits() {
     return base.getBaseUnits();
@@ -114,9 +122,8 @@ public class XtUnit<Q extends Quantity<Q>> extends AbstractUnit<Q> {
   /**
    * Quantity type measured by this unit.
    */
-  @SuppressWarnings("unchecked")
   public Class<Q> getQuantityType() {
-    return requireState((Class<Q>) Units.getQuantityType(this), "Mapping missing");
+    return requireState(Units.getQuantityType(this));
   }
 
   @Override
