@@ -1755,7 +1755,16 @@ try(def in = org.pdfclown.common.util.io.Resource.of(
             ancestor POMs (which should be marked as "internal-pom" instead). The point is to avoid
             publishing fragmented POMs when they were split because of internal reasons.
             Unfortunately, flatten-maven-plugin notoriously reuses Maven's effective POM, which
-            destroys ordering, formatting and comments of the original POM.
+            destroys ordering, formatting and documentation comments of the original POM (in
+            particular, the inability to carry along its documentation is inacceptable).
+            Recent version 1.10.0 introduced `flattenRelativePathParent` option, which addresses
+            precisely this use case ("collapses build-only local parent POMs from the source tree
+            into the published POM, so consumers don't need to resolve them." - see release notes at
+            https://github.com/mojohaus/flatten-maven-plugin/releases/tag/1.10.0 and related PR
+            https://github.com/mojohaus/flatten-maven-plugin/pull/524), but it seems to still have a
+            few implementation flaws (for example, it wrongly drops inherited profiles!), including
+            a severe by-design limitation (it still relies on the destructive Maven's effective POM
+            for its merger, so it is not feasible).
 
       <profile>
         <id>@full-pom</id>

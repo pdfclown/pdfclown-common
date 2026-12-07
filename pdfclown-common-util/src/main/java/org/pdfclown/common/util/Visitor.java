@@ -81,16 +81,16 @@ import org.jspecify.annotations.Nullable;
  *      *
  *      * As terminal visit for each and every inheritance line, this method can work like a
  *      * trap for any element type in the hierarchy whose visit implementation is missing. The
- *      * following statement throws a `org.pdfclown.util.NotImplementedException` reporting
+ *      * following statement throws a `org.pdfclown.common.util.NotImplementedException` reporting
  *      * what implementation is missing; its error stack would be like this:
  *      *
- *      * Exception in thread "main" org.pdfclown.util.NotImplementedException:
+ *      * Exception in thread "main" org.pdfclown.common.util.NotImplementedException:
  *      *     MyVisitor.visit(mydomain.vehicle.Car, D)
  *      *&#47;
  *     throw org.pdfclown.common.util.Exceptions.TODO(
  *       "{}.visit({}, D)",
- *       org.pdfclown.util.Objects.sqn(this),
- *       org.pdfclown.util.Objects.fqn(obj));
+ *       org.pdfclown.common.util.Objects.sqn(this),
+ *       org.pdfclown.common.util.Objects.fqn(obj));
  *   }
  *
  *   . . .
