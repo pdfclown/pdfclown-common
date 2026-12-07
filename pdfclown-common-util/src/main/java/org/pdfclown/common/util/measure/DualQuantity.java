@@ -48,12 +48,14 @@ public class DualQuantity<Q extends Quantity<Q>> {
   /**
    * Raw quantity.
    */
-  public Quantity<?> get() {
+  public Quantity<?> getRaw() {
     return value;
   }
 
   /**
    * Resolves this quantity against the given limit.
+   *
+   * @return Resolved quantity, clamped to {@code [0, max]} interval.
    */
   public Quantity<Q> resolve(Quantity<Q> max, Measures.WithinOption... options) {
     return Measures.within(value, max, options);
