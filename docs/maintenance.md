@@ -2,6 +2,14 @@ pdfClown Common > [Documentation](README.md) >
 
 # Project Maintenance
 
+This document describes maintenance activities for the pdfClown Common project.
+
+## Module Updates
+
+Anytime the module list changes (add, remove, rename), the project MUST be aligned through additional chores:
+
+- [common module updates](common/maintenance.md#module-updates) < pdfClown.org
+
 ## Dependency Updates
 
 Anytime the following dependencies are updated (manually or via Dependabot PRs), the project MUST be aligned through additional chores:

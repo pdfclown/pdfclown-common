@@ -4,6 +4,12 @@
 
 This document describes maintenance activities common to the pdfClown.org projects.
 
+## Module Updates
+
+Anytime the module list changes (add, remove, rename), the project MUST be aligned through additional chores:
+
+- `/.github/workflows/pull-request.yml`: update the `scopes` input accordingly
+
 ## Dependency Updates
 
 Anytime the following dependencies are updated (manually or via Dependabot PRs), the project MUST be aligned through additional chores:

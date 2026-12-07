@@ -15,4 +15,13 @@ jobs:
     uses: pdfclown/.github/.github/workflows/pull-request.yml@v2
     permissions:
       pull-requests: read
+    with:
+      scopes: |
+        base
+        build
+        deps
+        deps-dev
+        parent
+        super
+        util
     secrets: inherit
