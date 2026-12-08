@@ -12,11 +12,11 @@
  */
 package org.pdfclown.common.build.test;
 
-import static org.pdfclown.common.build.internal.temp.util.Exceptions.runtime;
-import static org.pdfclown.common.build.internal.temp.util.Objects.init;
-import static org.pdfclown.common.build.internal.temp.util.Objects.toStringWithValues;
-import static org.pdfclown.common.build.internal.temp.util.Strings.EMPTY;
-import static org.pdfclown.common.build.internal.temp.util.io.Files.resetDirectory;
+import static org.pdfclown.common.util.Exceptions.runtime;
+import static org.pdfclown.common.util.Objects.init;
+import static org.pdfclown.common.util.Objects.toStringWithValues;
+import static org.pdfclown.common.util.Strings.EMPTY;
+import static org.pdfclown.common.util.io.Files.resetDirectory;
 
 import java.nio.file.Path;
 import org.jspecify.annotations.Nullable;
@@ -25,7 +25,6 @@ import org.junit.jupiter.api.TestInfo;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.TestInstance.Lifecycle;
 import org.pdfclown.common.build.Builds;
-import org.pdfclown.common.build.internal.temp.util.annot.MonotonicNonNull;
 import org.pdfclown.common.build.system.LogManager;
 import org.pdfclown.common.build.system.MavenPathResolver;
 import org.pdfclown.common.build.system.ProjectDirId;
@@ -33,6 +32,7 @@ import org.pdfclown.common.build.system.ProjectPathResolver;
 import org.pdfclown.common.build.test.assertion.Test;
 import org.pdfclown.common.build.test.assertion.TestEnvironment;
 import org.pdfclown.common.build.test.assertion.Verifier;
+import org.pdfclown.common.util.annot.MonotonicNonNull;
 
 /**
  * Automated testing unit.

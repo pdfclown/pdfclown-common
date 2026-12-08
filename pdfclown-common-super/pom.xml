@@ -174,7 +174,7 @@ pdfclown-common-base instead)</description>
       latest published version (that is, the version previous to the one under construction) MUST be
       used instead. Conversely, downstream projects, which reference `pdfclown-common-base`, shall
       see this property overridden by the current version, as intended. -->
-    <pdfclown-common.version>0.8.0</pdfclown-common.version>
+    <pdfclown-common.version>0.9.0</pdfclown-common.version>
     <slf4j.version>2.0.20</slf4j.version>
 
     <!--
@@ -1322,11 +1322,9 @@ ${buildTimestamp} (${git.commit.id.describe})</span>
                 <configuration>
                   <scripts>
                     <script><![CDATA[
-try(def in = org.pdfclown.common.util.io.Resource.of(
-    "${buildResourcesDir}/org/pdfclown/common/build/conf/scripts/check-reuse.groovy")
-    .openStream()) {
-  new GroovyShell(this.class.classLoader, binding).evaluate(new InputStreamReader(in))
-}
+org.pdfclown.common.build.Builds.runScript(
+    "${buildResourcesDir}/org/pdfclown/common/build/conf/scripts/check-reuse.groovy",
+    binding)
 ]]></script>
                   </scripts>
                 </configuration>
@@ -1450,7 +1448,9 @@ try(def in = org.pdfclown.common.util.io.Resource.of(
                 <configuration>
                   <scripts>
                     <script><![CDATA[
-org.pdfclown.common.build.Builds.runScript("/org/pdfclown/common/build/conf/scripts/release.groovy", binding)
+org.pdfclown.common.build.Builds.runScript(
+    "/org/pdfclown/common/build/conf/scripts/release.groovy",
+    binding)
 ]]></script>
                   </scripts>
                 </configuration>
@@ -1607,23 +1607,12 @@ org.pdfclown.common.build.Builds.runScript("/org/pdfclown/common/build/conf/scri
                   </properties>
                   <scripts>
                     <script><![CDATA[
-/*
-  TODO: [util:0.9.0] remove 'Bootstrap' conditional branch when next (0.9.0) pdfclown-common version
-  is bumped, and replace all other explicit `GroovyShell` invocations with new `Builds.runScript`.
- */
-if (org.pdfclown.common.util.Objects.respondsTo('tryType')) {
-  org.pdfclown.common.build.Builds.runScript(
-      "${buildResourcesDir}/org/pdfclown/common/build/conf/scripts/init-build-info.groovy", binding)
-  org.pdfclown.common.build.Builds.runScript(
-      "${buildResourcesDir}/org/pdfclown/common/build/conf/scripts/init-checkstyle.groovy", binding)
-}
-// Bootstrap (0.8.0).
-else {
-  new GroovyShell(this.class.classLoader, binding).evaluate(new File(
-      "${buildResourcesDir}/org/pdfclown/common/build/conf/scripts/init-build-info.groovy"))
-  new GroovyShell(this.class.classLoader, binding).evaluate(new File(
-      "${buildResourcesDir}/org/pdfclown/common/build/conf/scripts/init-checkstyle.groovy"))
-}
+import static org.pdfclown.common.build.Builds.runScript
+
+runScript("${buildResourcesDir}/org/pdfclown/common/build/conf/scripts/init-build-info.groovy",
+    binding)
+runScript("${buildResourcesDir}/org/pdfclown/common/build/conf/scripts/init-checkstyle.groovy",
+    binding)
 ]]></script>
                   </scripts>
                 </configuration>
@@ -1653,11 +1642,9 @@ else {
                   </properties>
                   <scripts>
                     <script><![CDATA[
-try(def in = org.pdfclown.common.util.io.Resource.of(
-    "${buildResourcesDir}/org/pdfclown/common/build/conf/scripts/pick-jar-licenses.groovy")
-    .openStream()) {
-  new GroovyShell(this.class.classLoader, binding).evaluate(new InputStreamReader(in))
-}
+org.pdfclown.common.build.Builds.runScript(
+    "${buildResourcesDir}/org/pdfclown/common/build/conf/scripts/pick-jar-licenses.groovy",
+    binding)
 ]]></script>
                   </scripts>
                 </configuration>
@@ -1676,11 +1663,9 @@ try(def in = org.pdfclown.common.util.io.Resource.of(
                 <configuration>
                   <scripts>
                     <script><![CDATA[
-try(def in = org.pdfclown.common.util.io.Resource.of(
-    "${buildResourcesDir}/org/pdfclown/common/build/conf/scripts/pack-shaded-notice.groovy")
-    .openStream()) {
-  new GroovyShell(binding).evaluate(new InputStreamReader(in))
-}
+org.pdfclown.common.build.Builds.runScript(
+    "${buildResourcesDir}/org/pdfclown/common/build/conf/scripts/pack-shaded-notice.groovy",
+    binding)
 ]]></script>
                   </scripts>
                 </configuration>
@@ -1839,11 +1824,9 @@ try(def in = org.pdfclown.common.util.io.Resource.of(
                   </properties>
                   <scripts>
                     <script><![CDATA[
-try(def in = org.pdfclown.common.util.io.Resource.of(
-    "${buildResourcesDir}/org/pdfclown/common/build/conf/scripts/pick-jar-licenses.groovy")
-    .openStream()) {
-  new GroovyShell(this.class.classLoader, binding).evaluate(new InputStreamReader(in))
-}
+org.pdfclown.common.build.Builds.runScript(
+    "${buildResourcesDir}/org/pdfclown/common/build/conf/scripts/pick-jar-licenses.groovy",
+    binding)
 ]]></script>
                   </scripts>
                 </configuration>

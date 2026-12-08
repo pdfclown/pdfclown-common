@@ -13,12 +13,12 @@
 package org.pdfclown.common.build.test.assertion;
 
 import static java.nio.file.Files.exists;
-import static org.pdfclown.common.build.internal.temp.util.Exceptions.failedIO;
-import static org.pdfclown.common.build.internal.temp.util.Strings.EMPTY;
-import static org.pdfclown.common.build.internal.temp.util.Strings.S;
 import static org.pdfclown.common.util.Chars.COLON;
 import static org.pdfclown.common.util.Chars.DOT;
 import static org.pdfclown.common.util.Chars.SPACE;
+import static org.pdfclown.common.util.Exceptions.failedIO;
+import static org.pdfclown.common.util.Strings.EMPTY;
+import static org.pdfclown.common.util.Strings.S;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;

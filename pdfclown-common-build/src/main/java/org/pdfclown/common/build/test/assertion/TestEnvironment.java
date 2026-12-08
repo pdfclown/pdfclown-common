@@ -15,17 +15,18 @@ package org.pdfclown.common.build.test.assertion;
 import static java.nio.file.Files.exists;
 import static java.util.Comparator.comparingInt;
 import static java.util.Objects.requireNonNull;
-import static org.pdfclown.common.build.internal.temp.util.Exceptions.missing;
-import static org.pdfclown.common.build.internal.temp.util.Exceptions.wrongArg;
-import static org.pdfclown.common.build.internal.temp.util.Objects.asTopLevelType;
-import static org.pdfclown.common.build.internal.temp.util.io.Files.FILE_EXTENSION__JAVA;
+import static org.pdfclown.common.util.Exceptions.missing;
+import static org.pdfclown.common.util.Exceptions.wrongArg;
+import static org.pdfclown.common.util.Objects.asTopLevelType;
+import static org.pdfclown.common.util.io.Files.FILE_EXTENSION__JAVA;
 
 import java.nio.file.Path;
 import java.util.Objects;
 import org.apache.commons.lang3.stream.Streams;
 import org.jspecify.annotations.Nullable;
-import org.pdfclown.common.build.internal.temp.util.io.ResourceNames;
 import org.pdfclown.common.build.system.ProjectDirId;
+import org.pdfclown.common.util.ElementNotFoundException;
+import org.pdfclown.common.util.io.ResourceNames;
 
 /**
  * {@link Test} environment.
@@ -197,16 +198,12 @@ public abstract class TestEnvironment {
     return doResourcePath(name, ProjectDirId.TEST_RESOURCE_SOURCE);
   }
 
-  /*
-   * TODO: [util:0.9.0] expose `org.pdfclown.common.util.ElementNotFoundException` instead of
-   * `RuntimeException` once available.
-   */
   /**
    * Gets the absolute path of a type on source side (either test or production).
    *
    * @param type
    *          Type.
-   * @throws RuntimeException
+   * @throws ElementNotFoundException
    *           if file not found.
    */
   public Path typeSrcPath(Class<?> type) {

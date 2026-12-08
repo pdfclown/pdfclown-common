@@ -18,25 +18,27 @@ import static java.nio.file.Files.isDirectory;
 import static java.nio.file.Files.isRegularFile;
 import static org.apache.commons.lang3.StringUtils.stripToNull;
 import static org.apache.commons.lang3.SystemUtils.IS_OS_WINDOWS;
-import static org.pdfclown.common.build.internal.temp.util.Conditions.requireDirectory;
-import static org.pdfclown.common.build.internal.temp.util.Conditions.requireElement;
-import static org.pdfclown.common.build.internal.temp.util.Conditions.requireFile;
-import static org.pdfclown.common.build.internal.temp.util.Conditions.requireState;
-import static org.pdfclown.common.build.internal.temp.util.Exceptions.runtime;
-import static org.pdfclown.common.build.internal.temp.util.Exceptions.unsupported;
-import static org.pdfclown.common.build.internal.temp.util.Exceptions.wrongState;
-import static org.pdfclown.common.build.internal.temp.util.Objects.loader;
-import static org.pdfclown.common.build.internal.temp.util.Objects.nonNull;
-import static org.pdfclown.common.build.internal.temp.util.Objects.opt;
-import static org.pdfclown.common.build.internal.temp.util.Objects.sqnd;
-import static org.pdfclown.common.build.internal.temp.util.Strings.EMPTY;
-import static org.pdfclown.common.build.internal.temp.util.Strings.S;
-import static org.pdfclown.common.build.internal.temp.util.function.Functions.tap;
-import static org.pdfclown.common.build.internal.temp.util.function.Functions.toOrNull;
-import static org.pdfclown.common.build.internal.temp.util.io.Files.FILE_EXTENSION__GROOVY;
 import static org.pdfclown.common.build.system.MavenPathResolver.FILENAME__POM;
+import static org.pdfclown.common.util.Chars.COLON;
 import static org.pdfclown.common.util.Chars.LF;
+import static org.pdfclown.common.util.Chars.SLASH;
 import static org.pdfclown.common.util.Chars.SQUARE_BRACKET_OPEN;
+import static org.pdfclown.common.util.Conditions.requireDirectory;
+import static org.pdfclown.common.util.Conditions.requireFile;
+import static org.pdfclown.common.util.Conditions.requireState;
+import static org.pdfclown.common.util.Exceptions.runtime;
+import static org.pdfclown.common.util.Exceptions.unsupported;
+import static org.pdfclown.common.util.Exceptions.wrongState;
+import static org.pdfclown.common.util.Objects.loader;
+import static org.pdfclown.common.util.Objects.nonNull;
+import static org.pdfclown.common.util.Objects.opt;
+import static org.pdfclown.common.util.Objects.resource;
+import static org.pdfclown.common.util.Objects.sqnd;
+import static org.pdfclown.common.util.Strings.S;
+import static org.pdfclown.common.util.function.Functions.tap;
+import static org.pdfclown.common.util.function.Functions.toOrNull;
+import static org.pdfclown.common.util.io.Files.FILE_EXTENSION__GROOVY;
+import static org.pdfclown.common.util.io.Files.path;
 import static org.pdfclown.common.util.system.Processes.execute;
 import static org.pdfclown.common.util.system.Processes.executeGetElseThrow;
 import static org.pdfclown.common.util.system.Processes.osCommand;
@@ -72,6 +74,7 @@ import org.pdfclown.common.build.system.ProjectPathResolver;
 import org.pdfclown.common.util.Ref;
 import org.pdfclown.common.util.annot.PolyNull;
 import org.pdfclown.common.util.io.Resource;
+import org.pdfclown.common.util.security.SecurityFeatureException;
 import org.pdfclown.common.util.xml.Xmls.XPath;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -102,8 +105,14 @@ public final class Builds {
    * Use {@value #NS_PREFIX__POM} to qualify elements in {@link #NS__POM POM namespace}.
    * </p>
    */
-  public static final XPath XPATH__POM = xpath(XPath.Namespaces.of()
-      .register(NS_PREFIX__POM, NS__POM));
+  public static final XPath XPATH__POM;
+  static {
+    try {
+      XPATH__POM = xpath(XPath.Namespaces.of().register(NS_PREFIX__POM, NS__POM));
+    } catch (SecurityFeatureException ex) {
+      throw runtime(ex);
+    }
+  }
 
   private static final Pattern PATTERN__MAVEN_LOG_LINE = Pattern.compile("\\[(\\w+?)] (.*)");
 
@@ -318,7 +327,8 @@ public final class Builds {
     return toOrNull(projectDir(path), $ -> projectArtifactIds.computeIfAbsent($,
         $key -> toOrNull($key.resolve(FILENAME__POM), Failable.asFunction(
             $$ -> requireState(stripToNull(XPATH__POM.nodeValue(
-                NS_PREFIX__POM + ":project/" + NS_PREFIX__POM + ":artifactId",
+                NS_PREFIX__POM + COLON + "project" + SLASH
+                    + NS_PREFIX__POM + COLON + "artifactId",
                 xml($$))), () -> "`artifactId` NOT FOUND in " + $$)))));
   }
 
@@ -330,10 +340,7 @@ public final class Builds {
    *           if the current resource directory is outside any project.
    */
   public static Path projectDir() {
-    /*
-     * TODO: [util:0.9.0] update to changed `Resource` semantics.
-     */
-    var resourceDir = Path.of(nonNull(Builds.class.getClassLoader().getResource(EMPTY)).getPath());
+    var resourceDir = path(resource(S + SLASH, Builds.class));
     return requireState(projectDir(resourceDir),
         () -> "Apparently, the current resource directory %s does NOT belong to any Maven project"
             .formatted(resourceDir));
@@ -389,8 +396,7 @@ public final class Builds {
     return mavenExecAt(path).map($ -> {
       try {
         return executeGetElseThrow(osCommand(
-            $ + " help:evaluate -Dexpression=project.version -q -DforceStdout"), path)
-                .trim() /* NOTE: Trims to ensure no whitespace (including newlines) interferes */;
+            $ + " help:evaluate -Dexpression=project.version -q -DforceStdout"), path).trim();
       } catch (IOException ex) {
         throw runtime(ex);
       } catch (InterruptedException ex) {
@@ -425,10 +431,7 @@ public final class Builds {
 
     binding.setVariable("projectDir", projectDir);
 
-    /*
-     * TODO: [util:0.9.0] update to changed `Resource` semantics.
-     */
-    runScript(requireElement(Resource.of(scriptFile), scriptFile), binding);
+    runScript(Resource.of(scriptFile), binding);
     return true;
   }
 
@@ -500,12 +503,7 @@ public final class Builds {
    */
   public static void runScript(String scriptResourceName, Binding binding, ClassLoader loader)
       throws IOException {
-    /*
-     * TODO: [util:0.9.0] update to changed `Resource` semantics.
-     */
-    runScript(
-        requireElement(Resource.of(scriptResourceName, loader), scriptResourceName, "resource"),
-        binding);
+    runScript(Resource.of(scriptResourceName, loader), binding);
   }
 
   /**

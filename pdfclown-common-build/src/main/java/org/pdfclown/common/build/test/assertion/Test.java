@@ -13,8 +13,8 @@
 package org.pdfclown.common.build.test.assertion;
 
 import static org.apache.commons.lang3.StringUtils.stripToNull;
-import static org.pdfclown.common.build.internal.temp.util.Conditions.requireState;
 import static org.pdfclown.common.util.Chars.HASH;
+import static org.pdfclown.common.util.Conditions.requireState;
 
 /**
  * Test unit.

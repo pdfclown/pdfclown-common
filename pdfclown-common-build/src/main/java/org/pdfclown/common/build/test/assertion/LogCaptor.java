@@ -14,9 +14,9 @@ package org.pdfclown.common.build.test.assertion;
 
 import static java.util.Objects.requireNonNull;
 import static org.apache.commons.lang3.ArrayUtils.EMPTY_OBJECT_ARRAY;
-import static org.pdfclown.common.build.internal.temp.util.Objects.fqn;
-import static org.pdfclown.common.build.internal.temp.util.Strings.EMPTY;
-import static org.pdfclown.common.build.internal.temp.util.Strings.lcase;
+import static org.pdfclown.common.util.Objects.fqn;
+import static org.pdfclown.common.util.Strings.EMPTY;
+import static org.pdfclown.common.util.Strings.lcase;
 
 import java.util.List;
 import java.util.Objects;
@@ -29,9 +29,9 @@ import org.junit.jupiter.api.extension.AfterAllCallback;
 import org.junit.jupiter.api.extension.AfterEachCallback;
 import org.junit.jupiter.api.extension.BeforeAllCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
-import org.pdfclown.common.build.internal.temp.util.spi.ServiceProviderNotFoundException;
 import org.pdfclown.common.build.spi.LogCaptorProvider;
 import org.pdfclown.common.util.spi.ServiceProvider;
+import org.pdfclown.common.util.spi.ServiceProviderNotFoundException;
 import org.slf4j.LoggerFactory;
 import org.slf4j.Marker;
 import org.slf4j.event.KeyValuePair;

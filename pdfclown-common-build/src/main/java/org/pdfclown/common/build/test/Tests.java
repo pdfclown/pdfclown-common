@@ -12,7 +12,7 @@
  */
 package org.pdfclown.common.build.test;
 
-import static org.pdfclown.common.build.internal.temp.util.Objects.anyThat;
+import static org.pdfclown.common.util.Objects.anyThat;
 
 import java.lang.StackWalker.StackFrame;
 import java.lang.reflect.AccessibleObject;
@@ -40,7 +40,7 @@ public final class Tests {
    * @apiNote Useful to detect which test is currently executing.
    */
   public static Optional<StackFrame> testFrame() {
-    return Reflects.stackFrame($ -> Reflects.method($)
+    return Reflects.stackFrame($ -> Reflects.stackMethod($)
         .map($$ -> anyThat($$, AccessibleObject::isAnnotationPresent,
             Test.class,
             RepeatedTest.class,

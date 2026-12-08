@@ -2,6 +2,4 @@ excludes:
   - '**src/conf/**'
   - 'mvn*'
 forbidden-licenses:
-  # TODO: [util:0.9.0] replace with '{A,}GPL*' (only 0.9.0 supports extended wildcard)
-  - 'AGPL*'
-  - 'GPL*'
+  - '{A,}GPL*'

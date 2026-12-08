@@ -12,10 +12,10 @@
  */
 package org.pdfclown.common.build.test.assertion.model;
 
-import static org.pdfclown.common.build.internal.temp.util.Exceptions.wrongArg;
-import static org.pdfclown.common.build.internal.temp.util.Objects.type;
 import static org.pdfclown.common.build.internal.util.Objects.PATTERN_GROUP__CLASS_FQN;
 import static org.pdfclown.common.build.internal.util.Objects.PATTERN__TO_STRING__DEFAULT;
+import static org.pdfclown.common.util.Exceptions.wrongArg;
+import static org.pdfclown.common.util.Objects.type;
 
 import java.util.regex.Matcher;
 import org.json.JSONArray;

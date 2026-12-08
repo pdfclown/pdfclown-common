@@ -12,10 +12,10 @@
  */
 package org.pdfclown.common.build.system;
 
-import static org.pdfclown.common.build.internal.temp.util.function.Functions.tryToElse;
 import static org.pdfclown.common.build.system.LogManager.SYSTEM_PROPERTY__LOG_LEVEL;
 import static org.pdfclown.common.util.Chars.DOLLAR;
 import static org.pdfclown.common.util.Chars.DOT;
+import static org.pdfclown.common.util.function.Functions.tryToElse;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;

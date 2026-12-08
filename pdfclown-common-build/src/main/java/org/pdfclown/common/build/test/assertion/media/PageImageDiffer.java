@@ -12,9 +12,9 @@
  */
 package org.pdfclown.common.build.test.assertion.media;
 
-import static org.pdfclown.common.build.internal.temp.util.ArgumentException.ARG_VALUE__OMITTED;
-import static org.pdfclown.common.build.internal.temp.util.Conditions.requireWithinNormal;
-import static org.pdfclown.common.build.internal.temp.util.Exceptions.wrongArg;
+import static org.pdfclown.common.util.ArgumentException.ARG_VALUE__OMITTED;
+import static org.pdfclown.common.util.Conditions.requireWithinNormal;
+import static org.pdfclown.common.util.Exceptions.wrongArg;
 
 import java.awt.Color;
 import java.awt.image.BufferedImage;

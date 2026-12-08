@@ -12,8 +12,8 @@
  */
 package org.pdfclown.common.build.internal.test.assertion;
 
-import static org.pdfclown.common.build.internal.temp.util.Objects.sqnd;
-import static org.pdfclown.common.build.internal.temp.util.function.Functions.toOrNull;
+import static org.pdfclown.common.util.Objects.sqnd;
+import static org.pdfclown.common.util.function.Functions.toOrNull;
 
 import java.util.ArrayList;
 import java.util.List;

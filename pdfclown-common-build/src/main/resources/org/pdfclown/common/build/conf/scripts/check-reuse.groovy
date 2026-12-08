@@ -41,18 +41,13 @@
 
 // REUSE-IgnoreStart
 
-import static org.pdfclown.common.util.Chars.ROUND_BRACKET_CLOSE
-import static org.pdfclown.common.util.Chars.ROUND_BRACKET_OPEN
-import static org.pdfclown.common.util.Objects.anyThat
-import static org.pdfclown.common.util.Strings.EMPTY
-import static org.pdfclown.common.util.Strings.S
-
 import groovy.json.JsonSlurper
 import groovy.yaml.YamlSlurper
 import java.util.function.Predicate
-import java.util.regex.MatchResult
 import java.util.regex.Pattern
+import org.pdfclown.common.util.meta.Spdx.LicenseExpression
 import org.pdfclown.common.util.regex.Patterns
+import org.pdfclown.common.util.text.ParseException
 
 def rootDir = session.request.multiModuleProjectDirectory
 if (project.basedir != rootDir) {
@@ -73,7 +68,7 @@ Predicate<String> isExcluded = config.excludes
 
 def forbiddenLicenses = config.'forbidden-licenses' ?: []
 def licenseEvaluator = LicenseExpression.Evaluator.forbidden(
-    forbiddenLicenses.collect { "${Patterns.wildcardToRegex(it)}" })
+    forbiddenLicenses.collect { Patterns.wildcardToRegex(it) })
 
 // --- 1. Project compliance with the REUSE Specification ------------------------------------------
 
@@ -125,7 +120,7 @@ allFiles.each { file ->
       if (exprs.any { !LicenseExpression.of(it).evaluate(licenseEvaluator) }) {
         forbiddenFiles << [path: file.path, exprs: exprs]
       }
-    } catch (IllegalStateException ex) {
+    } catch (ParseException ex) {
       brokenFiles << [path: file.path, exprs: exprs, error: ex.message]
     }
   }
@@ -229,207 +224,5 @@ BEWARE: Since REUSE metadata doesn't track the third-party component associated 
 attribution, false negatives may occur in case the copyright happens to be the same across \
 multiple components: always keep track of components as soon as they are added to or removed from \
 this project!""")
-
-/*
-  TODO: [util:0.9.0] remove and replace its usage with Spdx.LicenseExpression, also changing on call
-  site the caught exception to `ParseException`.
-*/
-/**
- * <a href="https://spdx.github.io/spdx-spec/v2.3.1/SPDX-license-expressions/">SPDX license
- * expression (SPDX 2.3)</a>.
- *
- * @author Stefano Chizzolini
- */
-class LicenseExpression {
-  /**
-   * SPDX license evaluator.
-   *
-   * @author Stefano Chizzolini
-   */
-  @FunctionalInterface
-  public interface Evaluator {
-    /**
-     * Creates an evaluator that allows only the given licenses.
-     *
-     * @param licenses
-     *          (regex) Allowed licenses.
-     */
-    static Evaluator allowed(Collection<String> licenses) {
-      List<Pattern> licensePatterns = Evaluator.compile(licenses);
-      return ($licenseId, $exceptionId) -> licensePatterns.stream()
-          .anyMatch(it -> it.matcher($licenseId).matches());
-    }
-
-    /**
-     * Creates an evaluator that allows any but the given licenses.
-     *
-     * @param licenses
-     *          (regex) Forbidden licenses.
-     */
-    static Evaluator forbidden(Collection<String> licenses) {
-      List<Pattern> licensePatterns = Evaluator.compile(licenses);
-      return ($licenseId, $exceptionId) -> licensePatterns.stream()
-          .noneMatch(it -> it.matcher($licenseId).matches());
-    }
-
-    private static List<Pattern> compile(Collection<String> licenses) {
-      return licenses.stream()
-          .map(it -> Pattern.compile(it, Pattern.CASE_INSENSITIVE))
-          .toList();
-    }
-
-    boolean test(String licenseId, String exceptionId);
-  }
-
-  /**
-   * {@link LicenseExpression} evaluation context.
-   *
-   * @author Stefano Chizzolini
-   */
-  protected static class Context {
-    final Evaluator evaluator;
-    int position;
-    final List<String> tokens;
-
-    public Context(List<String> tokens, Evaluator evaluator) {
-      this.tokens = tokens;
-      this.evaluator = evaluator;
-    }
-
-    public String consume() {
-      checkPosition();
-      return tokens.get(position++);
-    }
-
-    public String current() {
-      checkPosition();
-      return tokens.get(position);
-    }
-
-    /**
-     * @implNote For leniency, all tokens are considered case-insensitive, despite the
-     *           specification indicates that the operators should be matched in a case-sensitive
-     *           manner.
-     */
-    public boolean is(String token) {
-      return !isEnded() && tokens.get(position).equalsIgnoreCase(token);
-    }
-
-    public boolean isEnded() {
-      return position >= tokens.size();
-    }
-
-    public boolean moveNext() {
-      checkPosition();
-      return position++ < tokens.size();
-    }
-
-    public int position() {
-      return position;
-    }
-
-    private void checkPosition() {
-      if (isEnded())
-        throw new IllegalStateException("Unexpected end of expression");
-    }
-  }
-
-  private static final String TOKEN__AND = "AND";
-  private static final String TOKEN__GROUP_BEGIN = S + ROUND_BRACKET_OPEN;
-  private static final String TOKEN__GROUP_END = S + ROUND_BRACKET_CLOSE;
-  private static final String TOKEN__OR = "OR";
-  private static final String TOKEN__WITH = "WITH";
-
-  public static LicenseExpression of(String expr) {
-    return new LicenseExpression(expr);
-  }
-
-  private final List<String> tokens;
-
-  protected LicenseExpression(String expr) {
-    this.tokens = Pattern.compile("\\(|\\)|[^\\s()]+")
-        .matcher(expr)
-        .results()
-        .map(MatchResult::group)
-        .toList();
-  }
-
-  public boolean evaluate(Evaluator evaluator) {
-    var context = createContext(evaluator);
-    var ret = evalOr(context);
-    if (!context.isEnded())
-      throw new IllegalStateException("Unexpected token '${context.current()}'");
-
-    return ret;
-  }
-
-  public List<String> getTokens() {
-    return tokens;
-  }
-
-  protected Context createContext(Evaluator evaluator) {
-    return new Context(tokens, evaluator);
-  }
-
-  protected boolean evalAnd(Context context) {
-    var ret = evalOperand(context);
-    while (context.is(TOKEN__AND)) {
-      context.moveNext();
-      /*
-        WARNING: KEEP operand resolution separate from `&&` -- the operand MUST always be evaluated
-        (no short-circuit!), otherwise its tokens would be left unconsumed.
-      */
-      var operand = evalOperand(context);
-      ret = ret && operand;
-    }
-    return ret;
-  }
-
-  protected boolean evalOperand(Context context) {
-    String t = context.consume();
-    // Group?
-    if (t.equalsIgnoreCase(TOKEN__GROUP_BEGIN)) {
-      var ret = evalOr(context);
-      if (!context.is(TOKEN__GROUP_END))
-        throw new IllegalStateException("Missing token '${TOKEN__GROUP_END}'");
-
-      context.moveNext();
-      return ret;
-    }
-    // Identifier.
-    else {
-      // Not an identifier?
-      if (anyThat(t, String::equalsIgnoreCase, TOKEN__GROUP_END, TOKEN__AND, TOKEN__OR, TOKEN__WITH))
-        throw new IllegalStateException("Unexpected token '${t}'");
-
-      /*
-       * NOTE: In case of "X WITH some-exception":, `some-exception` is skipped, and the license
-       * `X` is what gets checked.
-       */
-      var licenseException = EMPTY;
-      if (context.is(TOKEN__WITH)) {
-        if (!context.moveNext())
-          throw new IllegalStateException("Missing exception after WITH");
-
-        licenseException = context.consume();
-      }
-      return context.evaluator.test(t, licenseException);
-    }
-  }
-
-  protected boolean evalOr(Context context) {
-    var ret = evalAnd(context);
-    while (context.is(TOKEN__OR)) {
-      context.moveNext();
-      /*
-        WARNING: KEEP operand resolution separate from `||` -- the operand MUST always be evaluated
-        (no short-circuit!), otherwise its tokens would be left unconsumed.
-      */
-      var operand = evalAnd(context);
-      ret = ret || operand;
-    }
-    return ret;
-  }
-}
 
 // REUSE-IgnoreEnd

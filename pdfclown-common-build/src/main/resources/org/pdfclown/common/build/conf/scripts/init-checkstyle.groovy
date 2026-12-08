@@ -27,8 +27,8 @@
  */
 
 import static java.nio.charset.StandardCharsets.ISO_8859_1
+import static org.pdfclown.common.util.Exceptions.wrongState
 
-import javax.xml.XMLConstants
 import javax.xml.parsers.DocumentBuilderFactory
 import javax.xml.transform.Transformer
 import javax.xml.transform.TransformerFactory
@@ -38,6 +38,7 @@ import javax.xml.transform.stream.StreamSource
 import java.nio.file.Files
 import java.nio.file.Path
 import org.pdfclown.common.util.io.Resource
+import org.pdfclown.common.util.security.SecurityFeatureException
 import org.pdfclown.common.util.xml.Xmls
 import org.w3c.dom.Document
 
@@ -64,30 +65,15 @@ def sourceResource = Resource.of("${CONFIG_FILENAME}.xml")
 def patchResource = Resource.of(
     "${resourcesDirValue}/org/pdfclown/common/build/conf/checkstyle/${CONFIG_FILENAME}.patch.xsl")
 
-/*
-  TODO: [util:0.9.0] When `Xmls.Security` replaces logs with thrown exceptions, remove these
-  redundant feature checks.
- */
 // Hardened factories (NOTE: Xmls.Security only LOGS hardening failures; verify them explicitly).
-DocumentBuilderFactory dbf = Xmls.Security.secure(DocumentBuilderFactory.newDefaultInstance())
-TransformerFactory tf = Xmls.Security.secure(TransformerFactory.newDefaultInstance())
-// Fail fast: abort the build if any hardening didn't take effect!
-[
-    (XMLConstants.FEATURE_SECURE_PROCESSING)                        : true,
-    'http://apache.org/xml/features/disallow-doctype-decl'          : true,
-    'http://xml.org/sax/features/external-general-entities'         : false,
-    'http://xml.org/sax/features/external-parameter-entities'       : false,
-    'http://apache.org/xml/features/nonvalidating/load-external-dtd': false
-].each { name, expected ->
-  if (dbf.getFeature(name) != expected)
-    throw new IllegalStateException("XML parser hardening failed: $name")
+DocumentBuilderFactory dbf
+TransformerFactory tf
+try {
+  dbf = Xmls.documentFactory()
+  tf = Xmls.transformerFactory()
+} catch (SecurityFeatureException ex) {
+  throw wrongState("XML parser hardening failed", ex)
 }
-if (!tf.getFeature(XMLConstants.FEATURE_SECURE_PROCESSING))
-  throw new IllegalStateException("XSLT hardening failed: secure processing")
-if (tf.getAttribute(XMLConstants.ACCESS_EXTERNAL_DTD) != '')
-  throw new IllegalStateException("XSLT hardening failed: external DTD access")
-if (tf.getAttribute(XMLConstants.ACCESS_EXTERNAL_STYLESHEET) != '')
-  throw new IllegalStateException("XSLT hardening failed: external stylesheet access")
 
 /*
   Load the document stripping its DOCTYPE for security!

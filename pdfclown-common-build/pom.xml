@@ -46,7 +46,6 @@
     <dependency>
       <groupId>org.pdfclown</groupId>
       <artifactId>pdfclown-common-util</artifactId>
-      <version>${pdfclown-common.version}</version>
     </dependency>
 
     <!-- Language -->
@@ -326,53 +325,6 @@ new File(project.basedir, 'src/main/java/org/pdfclown/common/build/system/LogMan
                 </transformationSet>
               </transformationSets>
             </configuration>
-          </execution>
-        </executions>
-      </plugin>
-
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-shade-plugin</artifactId>
-        <configuration>
-          <artifactSet>
-            <includes>
-              <!-- NOTE: Since, due to cyclic dependency, `pdfclown-common-util` must be pinned to
-                the previous version, we have to shade it in order not to clash on the classpath
-                with the current version used by builds downstream -->
-              <include>org.pdfclown:pdfclown-common-util</include>
-            </includes>
-          </artifactSet>
-          <filters
-              combine.children="append">
-            <filter>
-              <artifact>org.pdfclown:pdfclown-common-util</artifact>
-              <excludes>
-                <exclude>META-INF/LICENSE.txt</exclude>
-                <exclude>META-INF/MANIFEST.MF</exclude>
-                <exclude>**/package-info.class</exclude>
-              </excludes>
-            </filter>
-          </filters>
-          <relocations>
-            <relocation>
-              <!-- All pdfclown-common-util types used.
-
-                NOTE: The types referenced by pdfclown-common-build API, visible in Javadoc, are
-                mapped by Jada post-processing (see [shading] in
-                `src/main/javadoc/jada/scripts/onMainProcess.groovy`) -->
-              <pattern>org.pdfclown.common.util</pattern>
-              <shadedPattern>org.pdfclown.common.build.shaded.util</shadedPattern>
-            </relocation>
-          </relocations>
-          <minimizeJar>true</minimizeJar>
-        </configuration>
-        <executions>
-          <execution>
-            <id>shade-dependencies</id>
-            <goals>
-              <goal>shade</goal>
-            </goals>
-            <phase>package</phase>
           </execution>
         </executions>
       </plugin>

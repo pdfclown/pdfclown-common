@@ -12,10 +12,10 @@
  */
 package org.pdfclown.common.build.system;
 
-import static org.pdfclown.common.build.internal.temp.util.Conditions.requireDirectory;
-import static org.pdfclown.common.build.internal.temp.util.Objects.nonNull;
-import static org.pdfclown.common.build.internal.temp.util.Objects.toStringWithValues;
-import static org.pdfclown.common.build.internal.temp.util.io.Files.normal;
+import static org.pdfclown.common.util.Conditions.requireDirectory;
+import static org.pdfclown.common.util.Objects.nonNull;
+import static org.pdfclown.common.util.Objects.toStringWithValues;
+import static org.pdfclown.common.util.io.Files.normal;
 
 import java.io.FileNotFoundException;
 import java.nio.file.Path;
@@ -23,10 +23,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import org.pdfclown.common.build.internal.temp.util.io.ResourceNames;
-import org.pdfclown.common.build.internal.temp.util.spi.ServiceProviderNotFoundException;
 import org.pdfclown.common.build.spi.ProjectPathResolverProvider;
+import org.pdfclown.common.util.io.ResourceNames;
 import org.pdfclown.common.util.spi.ServiceProvider;
+import org.pdfclown.common.util.spi.ServiceProviderNotFoundException;
 
 /**
  * Project directory resolver.

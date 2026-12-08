@@ -25,16 +25,16 @@ import org.lambda.functions.Function6;
 import org.lambda.functions.Function7;
 import org.lambda.functions.Function8;
 import org.lambda.functions.Function9;
-import org.pdfclown.common.build.util.Tuple;
-import org.pdfclown.common.build.util.Tuple2;
-import org.pdfclown.common.build.util.Tuple3;
-import org.pdfclown.common.build.util.Tuple4;
-import org.pdfclown.common.build.util.Tuple5;
-import org.pdfclown.common.build.util.Tuple6;
-import org.pdfclown.common.build.util.Tuple7;
-import org.pdfclown.common.build.util.Tuple8;
-import org.pdfclown.common.build.util.Tuple9;
 import org.pdfclown.common.util.annot.Immutable;
+import org.pdfclown.common.util.collect.Tuple;
+import org.pdfclown.common.util.collect.Tuple2;
+import org.pdfclown.common.util.collect.Tuple3;
+import org.pdfclown.common.util.collect.Tuple4;
+import org.pdfclown.common.util.collect.Tuple5;
+import org.pdfclown.common.util.collect.Tuple6;
+import org.pdfclown.common.util.collect.Tuple7;
+import org.pdfclown.common.util.collect.Tuple8;
+import org.pdfclown.common.util.collect.Tuple9;
 
 /**
  * Verifier for approval testing on input tuples (that is, plain argument lists).
