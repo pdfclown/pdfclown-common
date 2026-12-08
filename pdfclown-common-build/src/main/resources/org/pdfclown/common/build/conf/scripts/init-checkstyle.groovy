@@ -45,6 +45,13 @@ import org.w3c.dom.Document
 log.info("")
 log.info("Checkstyle configuration merger ".padRight(72, '-'))
 
+if (Boolean.parseBoolean(
+    session.userProperties.getProperty('checkstyle.skip') ?:
+        project.properties.getProperty('checkstyle.skip')?.trim())) {
+  log.info('Checkstyle is skipped -- execution SKIPPED')
+  return
+}
+
 Path rootDir = session.request.multiModuleProjectDirectory.toPath()
 Path targetFile = rootDir.resolve("target/checkstyle-checks.xml")
 if (Files.exists(targetFile)) {
