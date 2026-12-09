@@ -38,7 +38,7 @@ public final class Runtimes {
    *
    * @implNote The detection is based on the presence of
    *           <a href="https://en.wikipedia.org/wiki/Java_Debug_Wire_Protocol">Java Debug Wire
-   *           Protocol (JDWP)</a> configuration.
+   *           Protocol (JDWP)</a> configuration among the JRE CLI arguments.
    */
   public static boolean isDebugging() {
     return DebugSingleton.INSTANCE.debugging;

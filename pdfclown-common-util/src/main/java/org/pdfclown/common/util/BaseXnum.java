@@ -381,7 +381,7 @@ public abstract class BaseXnum<K> implements Xnum<K> {
   private final K code;
 
   /**
-   * <span class="warning">(For internal use only)</span> Call {@link #get(Class, Object)} instead.
+   * <span class="warning">(For internal use only — call {@link #get(Class, Object)} instead)</span>
    */
   @SuppressWarnings("ReferenceEquality")
   protected BaseXnum(K code, Object guard) {

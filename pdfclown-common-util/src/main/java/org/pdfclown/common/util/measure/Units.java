@@ -220,15 +220,15 @@ public class Units extends AbstractSystemOfUnits {
   //
   /**
    * <a href="https://en.wikipedia.org/wiki/Hectare#Are">Are</a>
-   * (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">SI-accepted</a> unit,
-   * 10^2), that is square decametre (dam²).
+   * (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">previously-accepted
+   * non-SI</a> unit, 10^2), that is square decametre (dam²).
    */
   public static final XtUnit<Area> ARE = addUnit(HECTO(SQUARE_METRE),
       "Are", "a");
   /**
    * <a href="https://en.wikipedia.org/wiki/Hectare">Hectare</a>
-   * (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">SI-accepted</a> unit,
-   * 10^4), that is square hectometre (hm²).
+   * (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">previously-accepted
+   * non-SI</a> unit, 10^4), that is square hectometre (hm²).
    */
   public static final XtUnit<Area> HECTARE = addUnit(HECTO(ARE),
       "Hectare", "ha");
@@ -248,8 +248,8 @@ public class Units extends AbstractSystemOfUnits {
       tech.units.indriya.unit.Units.RADIAN));
   /**
    * <a href="https://en.wikipedia.org/wiki/Degree_(angle)">Degree</a>
-   * (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">SI-accepted</a> unit,
-   * PI/180 rad).
+   * (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">previously-accepted
+   * non-SI</a> unit, PI/180 rad).
    */
   public static final XtUnit<Angle> DEGREE = addUnit(RADIAN.multiply(Math.PI / 180),
       "Degree", "deg");
@@ -301,18 +301,20 @@ public class Units extends AbstractSystemOfUnits {
       "Millisecond");
   /**
    * Minute
-   * (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">SI-accepted</a> unit,
-   * 60s).
+   * (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">previously-accepted
+   * non-SI</a> unit, 60s).
    */
   public static final XtUnit<Time> MINUTE = addUnit(tech.units.indriya.unit.Units.MINUTE);
   /**
-   * Hour (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">SI-accepted</a>
-   * unit, 60min).
+   * Hour
+   * (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">previously-accepted
+   * non-SI</a> unit, 60min).
    */
   public static final XtUnit<Time> HOUR = addUnit(tech.units.indriya.unit.Units.HOUR);
   /**
-   * Day (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">SI-accepted</a>
-   * unit, 24h).
+   * Day
+   * (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">previously-accepted
+   * non-SI</a> unit, 24h).
    */
   public static final XtUnit<Time> DAY = addUnit(tech.units.indriya.unit.Units.DAY);
 
@@ -383,7 +385,14 @@ public class Units extends AbstractSystemOfUnits {
   // ---------------------------------------- DIMENSIONLESS ----------------------------------------
   //
 
+  /**
+   * Pure number (dimensionless unit).
+   */
   public static final XtUnit<Dimensionless> NUMBER = XtUnit.of(AbstractUnit.ONE);
+  /**
+   * Percentage (dimensionless unit accepted for use with
+   * <a href="https://en.wikipedia.org/wiki/International_System_of_Units">SI</a> units).
+   */
   public static final XtUnit<Dimensionless> PERCENT = addUnit(
       tech.units.indriya.unit.Units.PERCENT);
 

@@ -41,28 +41,28 @@ public final class BootstrapLog {
       Level::valueOf, Level.INFO);
 
   /**
-   * Log a debug information.
+   * Logs a debug information.
    */
   public static void debug(Class<?> caller, String msg, Object... args) {
     log(caller, Level.DEBUG, msg, args);
   }
 
   /**
-   * Log an error.
+   * Logs an error.
    */
   public static void error(Class<?> caller, String msg, Object... args) {
     log(caller, Level.ERROR, msg, args);
   }
 
   /**
-   * Log an information.
+   * Logs an information.
    */
   public static void info(Class<?> caller, String msg, Object... args) {
     log(caller, Level.INFO, msg, args);
   }
 
   /**
-   * Log a warning.
+   * Logs a warning.
    */
   public static void warn(Class<?> caller, String msg, Object... args) {
     log(caller, Level.WARN, msg, args);

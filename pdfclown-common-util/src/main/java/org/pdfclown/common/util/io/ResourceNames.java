@@ -49,7 +49,8 @@ import org.pdfclown.common.util.ArgumentFormatException;
  * name (without leading slash)" could have been <i>full resource name</i>.
  * </p>
  * <p>
- * All the methods within this class return normalized resource names.
+ * All methods in this class return normalized resource names. Except for the deliberately coercive
+ * {@link #rel(String)}, they all honor absolute resource names, keeping them as such.
  * </p>
  *
  * @author Stefano Chizzolini
@@ -430,8 +431,7 @@ public final class ResourceNames {
   /**
    * Gets the path corresponding to a resource name.
    * <p>
-   * {@code name} is resolved according to {@code baseDir}; whether {@code name} is relative or
-   * absolute makes no difference.
+   * {@code name} is resolved according to {@code baseDir}, no matter whether relative or absolute.
    * </p>
    *
    * @param name

@@ -90,7 +90,7 @@ public class XtUnit<Q extends Quantity<Q>> extends AbstractUnit<Q> {
   }
 
   /**
-   * Converts the value from the unit.
+   * Converts a value from the given unit to this one.
    *
    * @param source
    *          Source unit.
@@ -179,7 +179,7 @@ public class XtUnit<Q extends Quantity<Q>> extends AbstractUnit<Q> {
   }
 
   /**
-   * Converts the value to the unit.
+   * Converts a value from this unit to the given one.
    *
    * @param target
    *          Target unit.
