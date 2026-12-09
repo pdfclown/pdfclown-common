@@ -792,6 +792,7 @@ pdfclown-common-base instead)</description>
                 property, so we have to feed it directly -->
               <option>--add-stylesheet "${maven.multiModuleProjectDirectory}/src/main/javadoc/stylesheet-ext.css"</option>
               <option>--allow-script-in-comments</option>
+              <option>--override-methods=summary</option>
               <option>-tag "implSpec:a:Implementation Requirements:"</option>
               <option>-tag "implNote:a:Implementation Note:"</option>
               <option>-tag "apiNote:a:API Note:"</option>
