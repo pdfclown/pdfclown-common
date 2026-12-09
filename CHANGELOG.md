@@ -1,3 +1,15 @@
+## v0.10.0 (2026-12-09)
+
+### BREAKING CHANGE
+
+- Removed from `build` module:
+  - `JavaParsers`
+  - `Tuple*`
+
+### Refactor
+
+- swap dependency order between `build` and `util` modules
+
 ## v0.9.0 (2026-12-07)
 
 ### BREAKING CHANGE
