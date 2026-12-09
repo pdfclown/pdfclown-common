@@ -15,7 +15,7 @@ To avoid ambiguities, pdfClown.org projects adopt the following custom conventio
 
 ### Commit Types
 
-Commit types are defined according to [commitizen](https://github.com/commitizen-tools/commitizen) <code>[cz_conventional_commits](https://commitizen-tools.github.io/commitizen/tutorials/writing_commits/#commit-types)</code> [[archived](https://web.archive.org/web/20261108153326/https://commitizen-tools.github.io/commitizen/tutorials/writing_commits/#commit-types)] — by default:
+Commit types are defined according to the [common types](https://commitizen-tools.github.io/commitizen/tutorials/writing_commits/#commit-types) [[archived](https://web.archive.org/web/20261108153326/https://commitizen-tools.github.io/commitizen/tutorials/writing_commits/#commit-types)] suggested by [Commitizen](https://github.com/commitizen-tools/commitizen):
 
 - `build`
 - `bump`
@@ -30,32 +30,63 @@ Commit types are defined according to [commitizen](https://github.com/commitizen
 - `style`
 - `test`
 
-### Commit Scopes
+#### Special Cases
 
-Whilst the specification prescribes that "a scope MUST consist of a noun describing a section of the codebase" (rule 4), in practice there is room for overlapping and ambiguity: on one side, regular scopes typically divide a codebase into a partition by subproject name; on the other side, special scopes select codebase elements (like dependencies) orthogonally across that partition. Since there is no established convention about special scopes, automated tools like Dependabot inconveniently use plain nouns (for example, `deps`) which are prone to name clash with regular scopes (in the example, there could be a subproject named "deps").
-
-Within pdfClown.org projects, scopes are informally distinguished between regular and special ones according to these rules:
-- a **regular scope** is the *name of the subproject mainly affected, without its root project prefix* (for example, if the subproject is `pdfclown-common-util` under `pdfclown-common` root project, the scope shall be `util`); if a commit affects multiple subprojects similarly, the scope is omitted
-- a **special scope** is the *name of a topic (feature, layer, etc.), prefixed by plus sign* (for example, `+license`)
-
-### Commit Cases
+These are special cases of commits, with strict message headers:
 
 - **dependency updates** (see also [Dependabot scopes](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference#include)):
   - **production dependency**:<br>
     `fix(deps): bump *** to X.Y.Z`
   - **development dependency**:<br>
     `build(deps-dev): bump *** to X.Y.Z`
-- **project version bumps** (see also commitizen `cz bump` command):
+- **project version bumps** (see also Commitizen's `cz bump` command):
   - **project release**:<br>
     `bump: release version X.Y.Z`
   - **project development**:<br>
     `bump: dev version X.Y.Z-SNAPSHOT`
 
+### Commit Scopes
+
+Whilst the specification prescribes that "a scope MUST consist of a noun describing a section of the codebase" (rule 4), in practice there is room for overlapping and ambiguity: on one side, regular scopes typically divide a codebase into a partition by subproject name; on the other side, special scopes select codebase elements (like dependencies) orthogonally across that partition. Since there is no established convention about special scopes, automated tools like Dependabot inconveniently use plain nouns (for example, `deps`) which are prone to name clash with regular scopes (in the example, there could be a subproject named "deps").
+
+Within pdfClown.org projects, scopes are classified as regular or special according to the following rules:
+- a **regular scope** is the *name of the subproject most affected, without its root project prefix* (for example, if the subproject is `pdfclown-common-util` under `pdfclown-common` root project, the scope shall be `util`); if a commit affects multiple subprojects similarly, the scope is omitted
+- a **special scope** is the *name of a topic (feature, layer, etc.), prefixed by plus sign* (for example, `+license`)
+
+### Breaking Changes
+
+Due to current limitations in Commitizen's changelog generator (`cz changelog` command), the `BREAKING CHANGE` footer MUST be a single block of text with no blank lines, though it may include a bulleted list. The first letter in the text and in every list item MUST be lowercase, consistent with the style of changelog items. Examples:
+
+- simple paragraph:
+
+  ```
+  BREAKING CHANGE: `ObjectX` removed (use `OtherX` as a general-purpose
+  alternative, or `AnotherX` for advanced features)
+  ```
+
+- bulleted list, bare:
+
+  ```
+  BREAKING CHANGE:
+  - `ObjectX` removed (use `OtherX` as a general-purpose alternative,
+    or `AnotherX` for advanced features)
+  - `ObjectY` renamed as `MyObjectY`
+  ```
+
+- bulleted list, with preamble:
+
+  ```
+  BREAKING CHANGE: removed:
+  - `ObjectX` (use `OtherX` as a general-purpose alternative,
+    or `AnotherX` for advanced features)
+  - `ObjectZ` (use `OtherZ` instead)
+  ```
+
 ## Tags
 
 **Release tags** follow the common convention of `v` prefix (for example, `v1.3.0`).
 
-`v0.0.0` marks a special commit (**CHANGELOG history base**) which provides a clean start for CHANGELOG generated by commitizen (`cz changelog`) on first release.
+`v0.0.0` marks a special commit (**CHANGELOG history base**) which provides a clean start for CHANGELOG generated by Commitizen (`cz changelog` command) on first release.
 
 > [!NOTE]
 > The CHANGELOG history base tag (`v0.0.0`) is configured via `changelog_start_rev` property of `/.cz.toml` file in the project.
@@ -85,4 +116,4 @@ Pull request titles MUST be defined according to Conventional Commits 1.0, as sp
 > [!NOTE]
 > Pull request titles are configured for CI check via `/.github/workflows/pull-request.yml` file in the project.
 
-In order to leave a clear and linear commit history, PR branches MUST be merged into their base branch via squash, retaining the relevant commit messages of the squashed commits.
+In order to leave a clean and linear commit history, PR branches MUST be merged into their base branch via squash, retaining the relevant commit messages of the squashed commits.
