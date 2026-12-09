@@ -12,7 +12,7 @@
  */
 
 /**
- * Collection-related functionalities.
+ * Collection-related functionality.
  *
  * @author Stefano Chizzolini
  */

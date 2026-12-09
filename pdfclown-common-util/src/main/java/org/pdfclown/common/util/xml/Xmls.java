@@ -643,7 +643,7 @@ public final class Xmls {
   /**
    * Default XPath.
    *
-   * @apiNote Useful for simple evaluations, when neither namespaces nor custom functionalities are
+   * @apiNote Useful for simple evaluations, when neither namespaces nor custom features are
    *          required.
    */
   @Immutable

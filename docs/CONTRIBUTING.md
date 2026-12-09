@@ -21,7 +21,7 @@ In case the code in the repository doesn't seem to work as expected, please foll
 
 ## Feature requests
 
-In case the code in the repository lacks a functionality, please follow these guidelines:
+In case the code in the repository lacks a feature, please follow these guidelines:
 
 1. **provide as much detail and context as possible** — this way, the project's developers can fully evaluate whether your request fits with the scope and aims of the project
 2. (optional) **include your solution proposal** — discussing it before you embark in a pull request avoids you waste your time (see next section for further information about pull requests submitted to this project).

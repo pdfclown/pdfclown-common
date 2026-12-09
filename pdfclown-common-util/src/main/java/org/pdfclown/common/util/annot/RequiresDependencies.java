@@ -78,7 +78,7 @@ import org.pdfclown.common.util.spi.ServiceProvider;
  * </p>
  *
  * @author Stefano Chizzolini
- * @apiNote Useful when decoupling optional functionalities to separate modules is not feasible.
+ * @apiNote Useful when decoupling optional features to separate modules is not feasible.
  *          <p>
  *          Usage example:
  *          </p>

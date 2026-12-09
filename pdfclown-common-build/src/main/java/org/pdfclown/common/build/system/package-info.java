@@ -12,7 +12,7 @@
  */
 
 /**
- * Build system functionalities.
+ * Build system functionality.
  *
  * @author Stefano Chizzolini
  */

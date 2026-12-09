@@ -12,7 +12,7 @@
  */
 
 /**
- * Text-related functionalities.
+ * Text-related functionality.
  *
  * @author Stefano Chizzolini
  */

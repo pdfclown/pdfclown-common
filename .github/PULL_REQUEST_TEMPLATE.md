@@ -26,7 +26,7 @@
   are affected.
 
   In case of MULTIPLE CODE SECTIONS affected, list them like this:
-  - functionality XY: operation A removed
+  - feature XY: operation A removed
   - `ClassZ`: API changed
   - ...
 -->

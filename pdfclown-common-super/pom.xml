@@ -821,7 +821,7 @@ pdfclown-common-base instead)</description>
               <taglet>
                 <tagletClass>org.pdfclown.jada.core.taglet.RenderTaglet</tagletClass>
               </taglet>
-              <!-- Jada supplemental functionalities -->
+              <!-- Jada supplemental functionality -->
               <taglet>
                 <tagletClass>org.pdfclown.jada.ext.taglet.DocTaglet</tagletClass>
                 <tagletArtifact>

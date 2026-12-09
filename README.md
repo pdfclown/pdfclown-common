@@ -6,7 +6,7 @@
 
 <div align="center">
 
-*Common functionalities for pdfClown.org projects*
+*Common functionality for pdfClown.org projects*
 
 [![JDK Compatibility](https://img.shields.io/badge/Java-17-blue)](https://openjdk.org/projects/jdk/17/)
 [![maven](https://img.shields.io/maven-central/v/org.pdfclown/pdfclown-common-bom)](https://search.maven.org/artifact/org.pdfclown/pdfclown-common-bom/0.9.0/pom)<br>

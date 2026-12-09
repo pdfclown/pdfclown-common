@@ -12,7 +12,7 @@
  */
 
 /**
- * Common basic functionalities.
+ * Common basic functionality.
  *
  * @author Stefano Chizzolini
  */
