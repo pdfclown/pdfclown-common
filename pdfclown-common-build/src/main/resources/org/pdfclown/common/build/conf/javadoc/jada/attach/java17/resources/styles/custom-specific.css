@@ -37,6 +37,14 @@ p {
   padding: 0;
 }
 
+.nav-list-search label {
+  color: black;
+}
+
+.sub-nav .nav-list-search {
+  padding: 3px 15px 3px;
+}
+
 ul.sub-nav-list {
   margin: 0;
   padding: 5px 15px;
@@ -215,14 +223,11 @@ div.inherited-list h3 {
   text-align: left !important;
 }
 
-.nav-list-search label {
-  color: black;
-}
-
-.sub-nav .nav-list-search {
-  padding: 3px 15px 0;
-}
-
 .ui-autocomplete-category {
   background-color: #4072b1;
+}
+
+#reset-button {
+  right: 20px;
+  top: 8px;
 }
