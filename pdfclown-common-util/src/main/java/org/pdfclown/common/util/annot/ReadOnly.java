@@ -26,9 +26,9 @@ import java.lang.annotation.Target;
  * <p>
  * <b>Readonly-ness</b> is about the <i>stability of the externally-observable object state,
  * referenced objects exclusive, against observers' write access</i> (that is,
- * <span class="important">the state of the object may be mutable per-se, but the observers cannot
- * mutate it</span>); it is looser than {@linkplain Unmodifiable unmodifiability} and
- * {@linkplain Immutable immutability}. Unmodifiable views (see also the dedicated section in
+ * <span class="important">the object state may be mutable per-se, but the observers cannot mutate
+ * it</span>); it is looser than {@linkplain Unmodifiable unmodifiability} and {@linkplain Immutable
+ * immutability}. Unmodifiable views (see also the dedicated section in
  * {@linkplain java.util.Collection collections}) are comprised in this definition, as a
  * specialization aware of the underlying structure of the object.
  * </p>

@@ -220,14 +220,14 @@ public class Units extends AbstractSystemOfUnits {
   //
   /**
    * <a href="https://en.wikipedia.org/wiki/Hectare#Are">Are</a>
-   * (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">previously-accepted
+   * (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">formerly accepted
    * non-SI</a> unit, 10^2), that is square decametre (dam²).
    */
   public static final XtUnit<Area> ARE = addUnit(HECTO(SQUARE_METRE),
       "Are", "a");
   /**
    * <a href="https://en.wikipedia.org/wiki/Hectare">Hectare</a>
-   * (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">previously-accepted
+   * (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">formerly accepted
    * non-SI</a> unit, 10^4), that is square hectometre (hm²).
    */
   public static final XtUnit<Area> HECTARE = addUnit(HECTO(ARE),
@@ -248,7 +248,7 @@ public class Units extends AbstractSystemOfUnits {
       tech.units.indriya.unit.Units.RADIAN));
   /**
    * <a href="https://en.wikipedia.org/wiki/Degree_(angle)">Degree</a>
-   * (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">previously-accepted
+   * (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">formerly accepted
    * non-SI</a> unit, PI/180 rad).
    */
   public static final XtUnit<Angle> DEGREE = addUnit(RADIAN.multiply(Math.PI / 180),
@@ -300,20 +300,17 @@ public class Units extends AbstractSystemOfUnits {
   public static final XtUnit<Time> MILLISECOND = addUnit(MILLI(SECOND),
       "Millisecond");
   /**
-   * Minute
-   * (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">previously-accepted
-   * non-SI</a> unit, 60s).
+   * Minute (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">formerly
+   * accepted non-SI</a> unit, 60s).
    */
   public static final XtUnit<Time> MINUTE = addUnit(tech.units.indriya.unit.Units.MINUTE);
   /**
-   * Hour
-   * (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">previously-accepted
-   * non-SI</a> unit, 60min).
+   * Hour (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">formerly
+   * accepted non-SI</a> unit, 60min).
    */
   public static final XtUnit<Time> HOUR = addUnit(tech.units.indriya.unit.Units.HOUR);
   /**
-   * Day
-   * (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">previously-accepted
+   * Day (<a href="https://en.wikipedia.org/wiki/Non-SI_units_mentioned_in_the_SI">formerly accepted
    * non-SI</a> unit, 24h).
    */
   public static final XtUnit<Time> DAY = addUnit(tech.units.indriya.unit.Units.DAY);
