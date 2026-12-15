@@ -38,6 +38,7 @@ import org.pdfclown.common.util.text.TextPosition;
  * String utilities.
  *
  * @author Stefano Chizzolini
+ * @see Chars
  */
 public final class Strings {
   /**

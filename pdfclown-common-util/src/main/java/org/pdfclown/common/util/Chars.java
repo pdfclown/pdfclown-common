@@ -16,6 +16,7 @@ package org.pdfclown.common.util;
  * Character utilities.
  *
  * @author Stefano Chizzolini
+ * @see Strings
  */
 public final class Chars {
   /**
