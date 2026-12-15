@@ -15,6 +15,7 @@ package org.pdfclown.common.util.system;
 import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.joining;
 import static org.apache.commons.lang3.StringUtils.wrap;
+import static org.apache.commons.lang3.SystemUtils.IS_OS_WINDOWS;
 import static org.pdfclown.common.util.Chars.BACKSLASH;
 import static org.pdfclown.common.util.Chars.COMMA;
 import static org.pdfclown.common.util.Chars.DQUOTE;
@@ -25,10 +26,15 @@ import static org.pdfclown.common.util.Chars.SEMICOLON;
 import static org.pdfclown.common.util.Chars.SPACE;
 import static org.pdfclown.common.util.Chars.SQUOTE;
 import static org.pdfclown.common.util.Exceptions.unsupported;
+import static org.pdfclown.common.util.Exceptions.wrongArg;
 import static org.pdfclown.common.util.Objects.toStringWithProperties;
 import static org.pdfclown.common.util.Strings.S;
 
+import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -328,6 +334,9 @@ public final class Clis {
     }
   }
 
+  private static final Predicate<String> IS_WINDOWS_ABSOLUTE_PATH =
+      Pattern.compile("^(?:[A-Za-z]:[\\\\/]|\\\\\\\\)").asPredicate();
+
   /**
    * Converts an iterable to a semicolon-separated textual argument.
    *
@@ -493,6 +502,46 @@ public final class Clis {
       target.clear();
     }
     return target;
+  }
+
+  /**
+   * Parses a location, no matter whether it exists.
+   *
+   * @return Either {@link URI} or {@link Path}.
+   * @throws IllegalArgumentException
+   *           if {@code value} is invalid.
+   */
+  public static Object parseLocation(String value) {
+    try {
+      URI uri = new URI(value);
+      if (uri.isAbsolute()) {
+        //noinspection ResultOfMethodCallIgnored
+        uri.toURL() /* Fails on unknown protocols, including drive letters */;
+        return uri;
+      }
+    } catch (URISyntaxException | MalformedURLException ex) {
+      /*
+       * Scheme (that is, not a drive letter as in "C://docs")?
+       *
+       * NOTE: Avoids malformed paths from hierarchical schemes.
+       */
+      if (value.indexOf("://") > 1)
+        throw wrongArg(null, value, null, ex);
+    }
+    /*
+     * Windows-like path in non-Windows system?
+     *
+     * NOTE: Avoids spurious paths (Windows-like paths as "C:/docs/file.pdf" would be handled as
+     * relative paths in Unix filesystem).
+     */
+    if (IS_WINDOWS_ABSOLUTE_PATH.test(value) && !IS_OS_WINDOWS)
+      throw wrongArg(null, value, "Unexpected Windows-like path");
+
+    try {
+      return Path.of(value);
+    } catch (InvalidPathException ex) {
+      throw wrongArg(null, value, null, ex);
+    }
   }
 
   /**
