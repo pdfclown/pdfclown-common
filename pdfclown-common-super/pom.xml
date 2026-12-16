@@ -174,6 +174,7 @@ pdfclown-common-base instead)</description>
       used instead. Conversely, downstream projects, which reference `pdfclown-common-base`, shall
       see this property overridden by the current version, as intended. -->
     <pdfclown-common.version>0.9.0</pdfclown-common.version>
+    <picocli.version>4.7.7</picocli.version>
     <slf4j.version>2.0.20</slf4j.version>
 
     <!--
@@ -892,9 +893,9 @@ ${buildTimestamp} (${git.commit.id.describe})</span>
                 <url>https://javadoc.io/doc/com.google.jimfs/jimfs/${jimfs.version}</url>
               </link>
               <link>
-                <groupId>org.apache.groovy</groupId>
-                <artifactId>groovy</artifactId>
-                <url>https://docs.groovy-lang.org/docs/groovy-${groovy.version}/html/api/</url>
+                <groupId>info.picocli</groupId>
+                <artifactId>picocli</artifactId>
+                <url>https://javadoc.io/doc/info.picocli/picocli/${picocli.version}</url>
               </link>
               <link>
                 <groupId>io.github.classgraph</groupId>
@@ -907,9 +908,9 @@ ${buildTimestamp} (${git.commit.id.describe})</span>
                 <url>https://javadoc.io/doc/net.bytebuddy/byte-buddy/${bytebuddy.version}</url>
               </link>
               <link>
-                <groupId>org.apiguardian</groupId>
-                <artifactId>apiguardian-api</artifactId>
-                <url>https://javadoc.io/doc/org.apiguardian/apiguardian-api/${apiguardian.version}</url>
+                <groupId>org.apache.groovy</groupId>
+                <artifactId>groovy</artifactId>
+                <url>https://docs.groovy-lang.org/docs/groovy-${groovy.version}/html/api/</url>
               </link>
               <link>
                 <groupId>org.apache.logging.log4j</groupId>
@@ -925,6 +926,28 @@ ${buildTimestamp} (${git.commit.id.describe})</span>
                 <groupId>org.apache.logging.log4j</groupId>
                 <artifactId>log4j-slf4j2-impl</artifactId>
                 <url>https://logging.apache.org/log4j/2.x/javadoc/log4j-api</url>
+              </link>
+
+              <!-- NOTE: org.apache.maven group has packages split across modules. This pre-JPMS
+                layout is problematic, as the package resolution through element-list files doesn't
+                discern which module contains what part of a given split package; therefore, it is
+                fundamental to give explicit priority to the intended module (typically, API module
+                over implementation module): in this case, maven-plugin-api over maven-core. -->
+              <link>
+                <groupId>org.apache.maven</groupId>
+                <artifactId>maven-plugin-api</artifactId>
+                <url>https://maven.apache.org/ref/${maven.version}/apidocs</url>
+              </link>
+              <link>
+                <groupId>org.apache.maven</groupId>
+                <artifactId>maven-core</artifactId>
+                <url>https://maven.apache.org/ref/${maven.version}/apidocs</url>
+              </link>
+
+              <link>
+                <groupId>org.apiguardian</groupId>
+                <artifactId>apiguardian-api</artifactId>
+                <url>https://javadoc.io/doc/org.apiguardian/apiguardian-api/${apiguardian.version}</url>
               </link>
               <link>
                 <groupId>org.assertj</groupId>
@@ -995,6 +1018,11 @@ ${buildTimestamp} (${git.commit.id.describe})</span>
                 <groupId>org.osgi</groupId>
                 <artifactId>org.osgi.annotation.versioning</artifactId>
                 <url>https://javadoc.io/doc/org.osgi/org.osgi.annotation.versioning/${org.osgi.annotation.versioning.version}</url>
+              </link>
+              <link>
+                <groupId>org.pdfclown</groupId>
+                <artifactId>pdfclown-common-build</artifactId>
+                <url>https://javadoc.io/doc/org.pdfclown/pdfclown-common-build/${pdfclown-common.version}</url>
               </link>
               <link>
                 <groupId>org.pdfclown</groupId>

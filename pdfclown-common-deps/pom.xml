@@ -38,7 +38,6 @@
     <maven.plugin.annotations.version>3.16.0</maven.plugin.annotations.version>
     <maven.plugin.testing.version>3.5.1</maven.plugin.testing.version>
     <maven.project.version>2.2.1</maven.project.version>
-    <picocli.version>4.7.7</picocli.version>
   </properties>
 
   <dependencyManagement>
