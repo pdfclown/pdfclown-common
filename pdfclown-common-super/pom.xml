@@ -1593,44 +1593,14 @@ org.pdfclown.common.build.Builds.runScript(
     =============================================================================================-->
 
     <profile>
-      <id>@maven-plugin</id>
-      <!--
-        MAVEN PLUGIN PROFILE
-      -->
-      <activation>
-        <property>
-          <name>packaging</name>
-          <value>maven-plugin</value>
-        </property>
-      </activation>
-      <build>
-        <plugins>
-          <plugin>
-            <groupId>org.codehaus.mojo</groupId>
-            <artifactId>flatten-maven-plugin</artifactId>
-            <configuration>
-              <flattenMode>ossrh</flattenMode>
-              <pomElements>
-                <build>remove</build>
-                <inceptionYear>resolve</inceptionYear>
-                <organization>resolve</organization>
-              </pomElements>
-            </configuration>
-          </plugin>
-        </plugins>
-      </build>
-    </profile>
-
-    <profile>
       <id>@jar</id>
       <!--
-        JAR ARTIFACT PROFILE
+        MAIN (REGULAR OR MAVEN PLUGIN) JAR ARTIFACT PROFILE
       -->
       <activation>
-        <property>
-          <name>packaging</name>
-          <value>jar</value>
-        </property>
+        <file>
+          <exists>src/main</exists>
+        </file>
       </activation>
       <build>
         <plugins>
