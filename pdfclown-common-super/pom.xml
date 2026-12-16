@@ -1599,7 +1599,7 @@ org.pdfclown.common.build.Builds.runScript(
       -->
       <activation>
         <file>
-          <exists>src/main</exists>
+          <exists>src/main/java</exists>
         </file>
       </activation>
       <build>

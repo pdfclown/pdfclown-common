@@ -28,6 +28,11 @@
       <includes>
         <include>${testJarFiles}</include>
       </includes>
+      <excludes>
+        <!-- Excludes placeholder files used to keep empty directories alive in Git (typically, for
+          profile activation) -->
+        <exclude>**/.gitkeep</exclude>
+      </excludes>
     </fileSet>
   </fileSets>
 </assembly>

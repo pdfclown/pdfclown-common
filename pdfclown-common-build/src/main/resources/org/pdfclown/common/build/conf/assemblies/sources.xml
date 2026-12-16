@@ -25,6 +25,11 @@
     <fileSet>
       <directory>${project.build.sourceDirectory}</directory>
       <outputDirectory>/</outputDirectory>
+      <excludes>
+        <!-- Excludes placeholder files used to keep empty directories alive in Git (typically, for
+          profile activation) -->
+        <exclude>**/.gitkeep</exclude>
+      </excludes>
     </fileSet>
   </fileSets>
 </assembly>
