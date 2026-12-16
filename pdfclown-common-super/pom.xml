@@ -185,7 +185,7 @@ pdfclown-common-base instead)</description>
     <flatten-maven-plugin.version>1.10.1</flatten-maven-plugin.version>
     <git-commit-id-maven-plugin.version>10.0.2</git-commit-id-maven-plugin.version>
     <gmavenplus-plugin.version>5.1.0</gmavenplus-plugin.version>
-    <jada.version>0.4.1</jada.version>
+    <jada.version>0.5.0</jada.version>
     <license-maven-plugin.version>2.10.1</license-maven-plugin.version>
     <maven.version>3.10.3</maven.version>
     <maven-assembly-plugin.version>3.8.0</maven-assembly-plugin.version>
