@@ -1,7 +1,7 @@
 #
 # On GitHub Release publishing events, warms javadoc.io up.
 #
-name: javadoc.io warm-up
+name: Javadoc.io Warm-Up
 
 on:
   release:
