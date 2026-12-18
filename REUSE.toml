@@ -1,13 +1,14 @@
 version = 1
 
+#
 # NOTE:
 #
 # - source code is deliberately excluded from the files covered herein, to force
 #   an explicit licensing header over each and every source file
 #
-# - the files covered herein are specified in order of ascending licensing
-#   strength (from more permissive to more restrictive) to ensure stronger
-#   licenses win in case of overlapping path filters
+# - annotation order matters: if the file sets matched by multiple annotations
+#   overlap, the later annotation takes precedence
+#
 
 # Configuration.
 [[annotations]]
