@@ -2,30 +2,33 @@ pdfClown Common <https://github.com/pdfclown/pdfclown-common>
 
 THIRD-PARTY NOTICES
 
-This product (see `NOTICE.txt` for its own notice) includes material from the
+This product (see NOTICE.txt for its own notice) includes material from the
 third-party components listed below.
 
 Each component is provided under its own license; the full text of every license
-identified here below is in `LICENSES/<SPDX-id>.txt`. FOR ANY MATERIAL OFFERING
+identified here below is in "LICENSES/<SPDX-id>.txt". FOR ANY MATERIAL OFFERING
 A CHOICE OF LICENSES, THIS PRODUCT ELECTS THE PERMISSIVE OPTION (SUCH AS
 APACHE-2.0, BSD, MIT) AND DECLINES THE RESTRICTIVE TERMS (SUCH AS GPL).
 
 This file contains the attribution notices as required by the respective
 licenses. Attribution notices for components licensed under the Apache License
 2.0, including content from upstream NOTICE files, are provided separately in
-`NOTICE.txt`.
+NOTICE.txt.
 
 Additional information:
 * The component list below comprises the third-party components reused in any
   of the modules which make up the product; consequently, some of them might
-  not be included in a specific product module -- licenses under `LICENSES`
+  not be included in a specific product module -- licenses under LICENSES
   correspond to the subset of components actually reused.
 * The component list below was compiled with the aid of an automated scan of
   SPDX metadata in the codebase and reviewed. The list does not alter the
   applicable licenses and is provided for informational purposes only.
 * File-level copyright and license metadata is recorded in SPDX format within
-  the source files and can be exported as an SPDX report by running
-  `reuse spdx` in the project source.
+  the source files and can be exported as an SPDX report by running the
+  following command in the project source:
+
+    reuse spdx
+
 * Files modified by this project carry a brief notice of the changes in their
   headers; for further details, see the version control history.
 * If you believe a notice is missing or incorrect, please open an issue in the

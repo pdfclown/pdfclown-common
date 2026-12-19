@@ -5,7 +5,7 @@ This product includes source code derived from third-party projects. The
 attribution notices of those projects are reproduced below, omitting parts that
 relate to code not included in this product. For a comprehensive list of
 third-party attributions, including those outside the legal requirements of the
-Apache License, see `THIRD-PARTY-NOTICES.txt`.
+Apache License, see THIRD-PARTY-NOTICES.txt.
 
 Apache Commons Lang
 Copyright 2001-2025 The Apache Software Foundation
