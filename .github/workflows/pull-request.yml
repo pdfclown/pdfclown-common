@@ -1,7 +1,7 @@
 #
 # On pull request events, verifies the PR conforms to project conventions.
 #
-name: Pull Request
+name: Pull Request Check
 
 on:
   pull_request_target:
@@ -9,6 +9,8 @@ on:
       - opened
       - reopened
       - edited
+
+permissions: {} # No permission by default
 
 jobs:
   main:
