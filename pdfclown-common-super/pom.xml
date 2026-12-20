@@ -120,11 +120,6 @@
       CUSTOM PROPERTIES
     -->
     <assembliesDir>${internal.assemblies.basedir}/${internal.assemblies.resource.base}</assembliesDir>
-    <!-- Build resources root path - NOTE: External POMs inheriting from this one are expected to
-      decide either to specify their own filesystem-based resources path, or declare the build
-      resources artifact (namely, pdfclown-common-build) as dependency of the plugins referencing
-      those resources -->
-    <buildResourcesDir>${maven.multiModuleProjectDirectory}/pdfclown-common-build/src/main/resources</buildResourcesDir>
     <!-- javac Error Prone options -->
     <lint.errorprone/>
     <!-- Test-specific javac Error Prone options - NOTE: They are added on top of `lint.errorprone`
@@ -238,6 +233,8 @@
         be downgraded to non-Javadoc -->
     <internal.lint.args.errorprone>-XepExcludedPaths:.*/target/.* -Xep:RequireExplicitNullMarking:ERROR -XepOpt:NullAway:OnlyNullMarked=true -XepOpt:NullAway:CastToNonNullMethod=org.pdfclown.common.util.Objects.nonNull -XepOpt:Javadoc:customInlineTags=biblio.doc,biblio.ref,biblio.spec,jada.doc,jada.reuseDoc,${lint.javadoc.inlineTags} -Xep:AnnotateFormatMethod:OFF -Xep:AssignmentExpression:OFF -Xep:EffectivelyPrivate:OFF -Xep:FallThrough:OFF -Xep:LabelledBreakTarget:OFF -Xep:MissingSummary:OFF -Xep:NotJavadoc:OFF -Xep:VoidUsed:OFF ${lint.errorprone}</internal.lint.args.errorprone>
     <internal.lint.args.errorprone.test>-Xep:NullAway:OFF ${lint.errorprone.test}</internal.lint.args.errorprone.test>
+    <!-- Local resources root path -->
+    <internal.pdfclown-common.buildResourcesDir>${maven.multiModuleProjectDirectory}/pdfclown-common-build/src/main/resources</internal.pdfclown-common.buildResourcesDir>
 
     <!-- @formatter:on -->
   </properties>
@@ -425,7 +422,7 @@
 
             <!-- Licenses summary file -->
             <thirdPartyFilename>dependency-licenses.xml</thirdPartyFilename>
-            <fileTemplate>${buildResourcesDir}/org/pdfclown/common/build/conf/license/third-party-xml.ftl</fileTemplate>
+            <fileTemplate>${internal.pdfclown-common.buildResourcesDir}/org/pdfclown/common/build/conf/license/third-party-xml.ftl</fileTemplate>
 
             <!-- @formatter:on -->
           </configuration>
@@ -789,7 +786,7 @@
             </additionalJOptions>
             <additionalOptions>
               <option>--jada-dir
-                "${buildResourcesDir}/org/pdfclown/common/build/conf/javadoc/jada"</option>
+                "${internal.pdfclown-common.buildResourcesDir}/org/pdfclown/common/build/conf/javadoc/jada"</option>
               <option>--jada-dir "${maven.multiModuleProjectDirectory}/src/main/javadoc/jada"</option>
               <option>--jada-exts JadaBiblio,JadaUML</option>
               <option>--jada-file-optimize-filter "**.css,/resources/**.js"</option>
@@ -1388,7 +1385,7 @@ ${buildTimestamp} (${git.commit.id.describe})</span>
                   <scripts>
                     <script><![CDATA[
 org.pdfclown.common.build.Builds.runScript(
-    "${buildResourcesDir}/org/pdfclown/common/build/conf/scripts/check-reuse.groovy",
+    "${internal.pdfclown-common.buildResourcesDir}/org/pdfclown/common/build/conf/scripts/check-reuse.groovy",
     binding)
 ]]></script>
                   </scripts>
@@ -1638,15 +1635,15 @@ org.pdfclown.common.build.Builds.runScript(
                     <commitDirty>${git.dirty}</commitDirty>
                     <commitTime>${git.commit.time}</commitTime>
                     <commitIdMetadata>${git.commit.id.describe}</commitIdMetadata>
-                    <resourcesDir>${buildResourcesDir}</resourcesDir>
+                    <resourcesDir>${internal.pdfclown-common.buildResourcesDir}</resourcesDir>
                   </properties>
                   <scripts>
                     <script><![CDATA[
 import static org.pdfclown.common.build.Builds.runScript
 
-runScript("${buildResourcesDir}/org/pdfclown/common/build/conf/scripts/init-build-info.groovy",
+runScript("${internal.pdfclown-common.buildResourcesDir}/org/pdfclown/common/build/conf/scripts/init-build-info.groovy",
     binding)
-runScript("${buildResourcesDir}/org/pdfclown/common/build/conf/scripts/init-checkstyle.groovy",
+runScript("${internal.pdfclown-common.buildResourcesDir}/org/pdfclown/common/build/conf/scripts/init-checkstyle.groovy",
     binding)
 ]]></script>
                   </scripts>
@@ -1678,7 +1675,7 @@ runScript("${buildResourcesDir}/org/pdfclown/common/build/conf/scripts/init-chec
                   <scripts>
                     <script><![CDATA[
 org.pdfclown.common.build.Builds.runScript(
-    "${buildResourcesDir}/org/pdfclown/common/build/conf/scripts/pick-jar-licenses.groovy",
+    "${internal.pdfclown-common.buildResourcesDir}/org/pdfclown/common/build/conf/scripts/pick-jar-licenses.groovy",
     binding)
 ]]></script>
                   </scripts>
@@ -1699,7 +1696,7 @@ org.pdfclown.common.build.Builds.runScript(
                   <scripts>
                     <script><![CDATA[
 org.pdfclown.common.build.Builds.runScript(
-    "${buildResourcesDir}/org/pdfclown/common/build/conf/scripts/pack-shaded-notice.groovy",
+    "${internal.pdfclown-common.buildResourcesDir}/org/pdfclown/common/build/conf/scripts/pack-shaded-notice.groovy",
     binding)
 ]]></script>
                   </scripts>
@@ -1860,7 +1857,7 @@ org.pdfclown.common.build.Builds.runScript(
                   <scripts>
                     <script><![CDATA[
 org.pdfclown.common.build.Builds.runScript(
-    "${buildResourcesDir}/org/pdfclown/common/build/conf/scripts/pick-jar-licenses.groovy",
+    "${internal.pdfclown-common.buildResourcesDir}/org/pdfclown/common/build/conf/scripts/pick-jar-licenses.groovy",
     binding)
 ]]></script>
                   </scripts>
@@ -2166,7 +2163,7 @@ org.pdfclown.common.build.Builds.runScript(
                     <version>${spotless-maven-plugin.eclipseWtp.version}</version>
                     <type>XML</type>
                     <files>
-                      <file>${buildResourcesDir}/org/pdfclown/common/build/conf/eclipse/org.eclipse.wst.xml.core.prefs</file>
+                      <file>${internal.pdfclown-common.buildResourcesDir}/org/pdfclown/common/build/conf/eclipse/org.eclipse.wst.xml.core.prefs</file>
                     </files>
                   </eclipseWtp>
                 </format>
@@ -2175,7 +2172,7 @@ org.pdfclown.common.build.Builds.runScript(
               <java>
                 <eclipse>
                   <version>${spotless-maven-plugin.eclipseJdt.version}</version>
-                  <file>${buildResourcesDir}/org/pdfclown/common/build/conf/eclipse/java-style.xml</file>
+                  <file>${internal.pdfclown-common.buildResourcesDir}/org/pdfclown/common/build/conf/eclipse/java-style.xml</file>
                   <sortMembersEnabled>true</sortMembersEnabled>
                   <!-- Sort order of the member categories:
                   - T: (Nested) Types
@@ -2200,7 +2197,7 @@ org.pdfclown.common.build.Builds.runScript(
 
                 <removeUnusedImports/>
                 <importOrder>
-                  <file>${buildResourcesDir}/org/pdfclown/common/build/conf/eclipse/java.importorder</file>
+                  <file>${internal.pdfclown-common.buildResourcesDir}/org/pdfclown/common/build/conf/eclipse/java.importorder</file>
                 </importOrder>
                 <trimTrailingWhitespace/>
               </java>

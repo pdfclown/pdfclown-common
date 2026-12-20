@@ -23,106 +23,84 @@
   <name>${project.artifactId}</name>
   <description>Build configuration for pdfClown.org projects</description>
 
-  <profiles>
-    <!--============================================================================================
-      STATE PROFILES
+  <properties>
+    <!--
+      OVERRIDDEN PROPERTIES
+    -->
+    <!-- Suppress local resources path (switch to common resources from classpath) -->
+    <internal.pdfclown-common.buildResourcesDir
+        combine.self="override"/>
 
-      These (`@xxxxxxx`) profiles are meant to be triggered by activation conditions (project or
-      environment state).
-    =============================================================================================-->
+    <!-- Assembly unpacking -->
+    <internal.assemblies.basedir>${maven.multiModuleProjectDirectory}/target/assemblies</internal.assemblies.basedir>
+    <internal.assemblies.unpack.skip>false</internal.assemblies.unpack.skip>
 
-    <profile>
-      <id>@base</id>
-      <!--
-        BASE PROFILE
+    <!--
+      VERSIONS
+    -->
+    <!-- NOTE: Self-version to provide inheriting projects a handle to reference corresponding
+      dependencies. -->
+    <pdfclown-common.version>${revision}</pdfclown-common.version>
+  </properties>
 
-        Activates the base POM.
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.codehaus.mojo</groupId>
+          <artifactId>license-maven-plugin</artifactId>
+          <dependencies>
+            <!-- Common resources from classpath (template files) -->
+            <dependency>
+              <groupId>org.pdfclown</groupId>
+              <artifactId>pdfclown-common-build</artifactId>
+              <version>${revision}</version>
+            </dependency>
+          </dependencies>
+        </plugin>
 
-        NOTE: The definitions of this POM are isolated into this profile in order to be available to
-        inheriting projects without affecting its own build.
-      -->
-      <activation>
-        <file>
-          <missing>../pdfclown-common-base</missing>
-        </file>
-      </activation>
-      <properties>
-        <!--
-          OVERRIDDEN PROPERTIES
-        -->
-        <!-- Common resources from classpath -->
-        <buildResourcesDir
-            combine.self="override"/>
+        <plugin>
+          <groupId>com.diffplug.spotless</groupId>
+          <artifactId>spotless-maven-plugin</artifactId>
+          <dependencies>
+            <!-- Common resources from classpath (configuration files) -->
+            <dependency>
+              <groupId>org.pdfclown</groupId>
+              <artifactId>pdfclown-common-build</artifactId>
+              <version>${revision}</version>
+            </dependency>
+          </dependencies>
+        </plugin>
 
-        <!-- Assembly unpacking -->
-        <internal.assemblies.basedir>${maven.multiModuleProjectDirectory}/target/assemblies</internal.assemblies.basedir>
-        <internal.assemblies.unpack.skip>false</internal.assemblies.unpack.skip>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-checkstyle-plugin</artifactId>
+          <dependencies>
+            <!-- Common resources from classpath (configuration files) -->
+            <dependency>
+              <groupId>org.pdfclown</groupId>
+              <artifactId>pdfclown-common-build</artifactId>
+              <version>${revision}</version>
+            </dependency>
+          </dependencies>
+        </plugin>
 
-        <!--
-          VERSIONS
-        -->
-        <pdfclown-common.version>${revision}</pdfclown-common.version>
-      </properties>
-      <build>
-        <pluginManagement>
-          <plugins>
-            <plugin>
-              <groupId>org.codehaus.mojo</groupId>
-              <artifactId>license-maven-plugin</artifactId>
-              <dependencies>
-                <!-- Common resources from classpath (template files) -->
-                <dependency>
-                  <groupId>org.pdfclown</groupId>
-                  <artifactId>pdfclown-common-build</artifactId>
-                  <version>${revision}</version>
-                </dependency>
-              </dependencies>
-            </plugin>
-
-            <plugin>
-              <groupId>com.diffplug.spotless</groupId>
-              <artifactId>spotless-maven-plugin</artifactId>
-              <dependencies>
-                <!-- Common resources from classpath (configuration files) -->
-                <dependency>
-                  <groupId>org.pdfclown</groupId>
-                  <artifactId>pdfclown-common-build</artifactId>
-                  <version>${revision}</version>
-                </dependency>
-              </dependencies>
-            </plugin>
-
-            <plugin>
-              <groupId>org.apache.maven.plugins</groupId>
-              <artifactId>maven-checkstyle-plugin</artifactId>
-              <dependencies>
-                <!-- Common resources from classpath (configuration files) -->
-                <dependency>
-                  <groupId>org.pdfclown</groupId>
-                  <artifactId>pdfclown-common-build</artifactId>
-                  <version>${revision}</version>
-                </dependency>
-              </dependencies>
-            </plugin>
-
-            <plugin>
-              <groupId>org.apache.maven.plugins</groupId>
-              <artifactId>maven-javadoc-plugin</artifactId>
-              <configuration>
-                <docletArtifacts
-                    combine.children="append">
-                  <!-- Common resources from classpath (stylesheets, scripts, etc.) -->
-                  <artifact>
-                    <groupId>org.pdfclown</groupId>
-                    <artifactId>pdfclown-common-build</artifactId>
-                    <version>${revision}</version>
-                  </artifact>
-                </docletArtifacts>
-              </configuration>
-            </plugin>
-          </plugins>
-        </pluginManagement>
-      </build>
-    </profile>
-  </profiles>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-javadoc-plugin</artifactId>
+          <configuration>
+            <docletArtifacts
+                combine.children="append">
+              <!-- Common resources from classpath (stylesheets, scripts, etc.) -->
+              <artifact>
+                <groupId>org.pdfclown</groupId>
+                <artifactId>pdfclown-common-build</artifactId>
+                <version>${revision}</version>
+              </artifact>
+            </docletArtifacts>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
 </project>
