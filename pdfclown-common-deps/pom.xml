@@ -20,14 +20,10 @@
   <packaging>pom</packaging>
 
   <name>${project.artifactId}</name>
-  <description>Full Bill of Materials (complete set of pdfClown Common dependencies)</description>
+  <description>Complete set of pdfClown Common dependencies</description>
   <url>${projectRootUrl}</url>
 
   <properties>
-    <!--
-      OVERRIDDEN PROPERTIES
-    -->
-
     <!--
       VERSIONS
     -->

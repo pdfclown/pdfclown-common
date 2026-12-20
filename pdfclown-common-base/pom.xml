@@ -21,7 +21,7 @@
   <packaging>pom</packaging>
 
   <name>${project.artifactId}</name>
-  <description>Common build configuration for pdfClown.org projects</description>
+  <description>Build configuration for pdfClown.org projects</description>
 
   <profiles>
     <!--============================================================================================

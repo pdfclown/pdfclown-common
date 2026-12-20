@@ -21,7 +21,8 @@
   <packaging>pom</packaging>
 
   <name>${project.artifactId}</name>
-  <description>Bill of Materials (complete set of pdfClown Common components)</description>
+  <description>Complete set of pdfClown Common components, providing common functionality for
+    pdfClown.org projects</description>
   <url>${projectRootUrl}</url>
 
   <modules>
@@ -39,10 +40,6 @@
     -->
     <copyrightHolder>Stefano Chizzolini and contributors</copyrightHolder>
     <projectUrlBasePath>github.com/pdfclown/pdfclown-common</projectUrlBasePath>
-
-    <!--
-      CUSTOM PROPERTIES
-    -->
   </properties>
 
   <dependencyManagement>
