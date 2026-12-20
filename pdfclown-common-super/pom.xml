@@ -170,7 +170,7 @@
       latest published version (that is, the version previous to the one under construction) MUST be
       used instead. Conversely, downstream projects, which reference `pdfclown-common-base`, shall
       see this property overridden by the current version, as intended. -->
-    <pdfclown-common.version>0.9.0</pdfclown-common.version>
+    <pdfclown-common.version>0.10.0</pdfclown-common.version>
     <picocli.version>4.7.7</picocli.version>
     <slf4j.version>2.0.20</slf4j.version>
 

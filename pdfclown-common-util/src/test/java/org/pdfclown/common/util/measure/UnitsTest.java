@@ -18,7 +18,7 @@ import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.isA;
 import static org.pdfclown.common.build.test.assertion.Verifiers.COMBINATION;
 import static org.pdfclown.common.build.test.assertion.Verifiers.TUPLE;
-import static org.pdfclown.common.build.util.Tuple.tuple;
+import static org.pdfclown.common.util.collect.Tuple.tuple;
 
 import java.util.Comparator;
 import java.util.List;
@@ -27,9 +27,9 @@ import javax.measure.Unit;
 import javax.measure.quantity.Area;
 import javax.measure.quantity.ElectricPotential;
 import org.junit.jupiter.api.Test;
-import org.pdfclown.common.build.util.Tuple2;
 import org.pdfclown.common.util.__test.BaseTest;
 import org.pdfclown.common.util.collect.Collects;
+import org.pdfclown.common.util.collect.Tuple2;
 import tech.units.indriya.format.SimpleQuantityFormat;
 import tech.units.indriya.format.SimpleUnitFormat;
 
