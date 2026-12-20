@@ -1772,7 +1772,7 @@ org.pdfclown.common.build.Builds.runScript(
 
     <!--
       TODO: Full POMs should be like fat jars, containing all the configuration merged from their
-            ancestor POMs (which should be marked as "internal-pom" instead). The point is to avoid
+            ancestor POMs (which should be marked as `@internal` instead). The point is to avoid
             publishing fragmented POMs when they were split because of internal reasons.
             Unfortunately, flatten-maven-plugin notoriously reuses Maven's effective POM, which
             destroys ordering, formatting and documentation comments of the original POM (in
@@ -1957,18 +1957,64 @@ org.pdfclown.common.build.Builds.runScript(
     </profile>
 
     <profile>
-      <id>@internal-pom</id>
+      <id>@local</id>
       <!--
-        INTERNAL-POM PROFILE
+        LOCAL ARTIFACT PROFILE
 
-        Internal POMs are NOT published (as a consequence, their processed contents are not packaged
-        either). Within a reactor, they are ancestors of other internal POMs or jar artifacts only;
-        since jar artifacts' POMs are flattened (see 'jar' profile), they are redundant outside the
-        project.
+        Local artifacts are installed but NOT published. Within a reactor,  based on their packaging
+        type:
+          - if POM: they may be ancestors of other local (or internal) POMs only, and of any JAR
+            artifact (NOTE: since jar artifacts' own POMs are flattened (see `@jar` profile),
+            ancestors are ignored outside the project)
+          - if JAR: they may be dependencies of other local (or internal) artifacts only
+
+        See also `@internal` profile.
       -->
       <activation>
         <file>
-          <exists>.profile.internal-pom</exists>
+          <exists>.profile.local</exists>
+        </file>
+      </activation>
+      <properties>
+        <gpg.skip>true</gpg.skip>
+        <maven.deploy.skip>true</maven.deploy.skip>
+      </properties>
+      <build>
+        <plugins>
+          <!-- Artifacts publishing on Maven Central DISABLED -->
+          <plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>injected-central-publishing</id>
+                <!-- NOTE: `skipPublishing` parameter doesn't work, so we have to force disabling
+                  via phase -->
+                <phase>none</phase>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+
+    <profile>
+      <id>@internal</id>
+      <!--
+        INTERNAL ARTIFACT PROFILE
+
+        Internal artifacts are NEITHER installed NOR published (as a consequence, their processed
+        contents are not packaged). Within a reactor, based on their packaging type:
+          - if POM: they may be ancestors of other internal POMs only, and of any JAR artifact
+            (NOTE: since jar artifacts' own POMs are flattened (see `@jar` profile), ancestors are
+            ignored outside the project)
+          - if JAR: they cannot be dependencies of any other artifact
+
+        See also `@local` profile.
+      -->
+      <activation>
+        <file>
+          <exists>.profile.internal</exists>
         </file>
       </activation>
       <properties>
