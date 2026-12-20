@@ -22,7 +22,7 @@
 
   <name>${project.artifactId}</name>
   <description>Complete set of pdfClown Common components, providing common functionality for
-    pdfClown.org projects</description>
+    pdfClown.org projects.</description>
   <url>${projectRootUrl}</url>
 
   <modules>

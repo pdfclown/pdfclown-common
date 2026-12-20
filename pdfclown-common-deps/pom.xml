@@ -20,7 +20,7 @@
   <packaging>pom</packaging>
 
   <name>${project.artifactId}</name>
-  <description>Complete set of pdfClown Common dependencies</description>
+  <description>Complete set of pdfClown Common dependencies.</description>
   <url>${projectRootUrl}</url>
 
   <properties>

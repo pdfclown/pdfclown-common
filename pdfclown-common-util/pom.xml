@@ -21,7 +21,7 @@
   <packaging>jar</packaging>
 
   <name>${project.artifactId}</name>
-  <description>Common utilities for pdfClown.org projects</description>
+  <description>Common utilities for pdfClown.org projects.</description>
   <url>${projectRootUrl}</url>
 
   <properties>

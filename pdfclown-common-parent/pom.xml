@@ -20,7 +20,7 @@
   <packaging>pom</packaging>
 
   <name>${project.artifactId}</name>
-  <description>Internal configuration</description>
+  <description>Internal configuration.</description>
 
   <properties>
     <!--

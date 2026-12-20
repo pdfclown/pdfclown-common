@@ -18,7 +18,7 @@
 
   <name>${project.artifactId}</name>
   <description>Super build configuration for pdfClown.org projects (DO NOT use directly: use
-    pdfclown-common-base instead)</description>
+    pdfclown-common-base instead).</description>
   <!-- NOTE: `url` is project-specific, MUST be explicitly declared in each inheriting project in
     order to override the default mechanism -->
   <url>${projectRootUrl}</url>
