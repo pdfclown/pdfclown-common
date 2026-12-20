@@ -64,6 +64,8 @@
   </issueManagement>
 
   <properties>
+    <!-- @formatter:off -->
+
     <!--
       ROOT PROJECT-SPECIFIC PROPERTIES
 
@@ -236,6 +238,8 @@
         be downgraded to non-Javadoc -->
     <internal.lint.args.errorprone>-XepExcludedPaths:.*/target/.* -Xep:RequireExplicitNullMarking:ERROR -XepOpt:NullAway:OnlyNullMarked=true -XepOpt:NullAway:CastToNonNullMethod=org.pdfclown.common.util.Objects.nonNull -XepOpt:Javadoc:customInlineTags=biblio.doc,biblio.ref,biblio.spec,jada.doc,jada.reuseDoc,${lint.javadoc.inlineTags} -Xep:AnnotateFormatMethod:OFF -Xep:AssignmentExpression:OFF -Xep:EffectivelyPrivate:OFF -Xep:FallThrough:OFF -Xep:LabelledBreakTarget:OFF -Xep:MissingSummary:OFF -Xep:NotJavadoc:OFF -Xep:VoidUsed:OFF ${lint.errorprone}</internal.lint.args.errorprone>
     <internal.lint.args.errorprone.test>-Xep:NullAway:OFF ${lint.errorprone.test}</internal.lint.args.errorprone.test>
+
+    <!-- @formatter:on -->
   </properties>
 
   <dependencyManagement>
@@ -372,6 +376,8 @@
           <artifactId>license-maven-plugin</artifactId>
           <version>${license-maven-plugin.version}</version>
           <configuration>
+            <!-- @formatter:off -->
+
             <!-- Fails if any dependency has forbidden licenses -->
             <failOnBlacklist>true</failOnBlacklist>
             <!-- Fails if any dependency has no license -->
@@ -420,6 +426,8 @@
             <!-- Licenses summary file -->
             <thirdPartyFilename>dependency-licenses.xml</thirdPartyFilename>
             <fileTemplate>${buildResourcesDir}/org/pdfclown/common/build/conf/license/third-party-xml.ftl</fileTemplate>
+
+            <!-- @formatter:on -->
           </configuration>
         </plugin>
 
@@ -872,6 +880,8 @@ ${buildTimestamp} (${git.commit.id.describe})</span>
 
             <detectLinks>true</detectLinks>
             <dependencyLinks>
+              <!-- @formatter:off -->
+
               <link>
                 <groupId>com.approvaltests</groupId>
                 <artifactId>approvaltests</artifactId>
@@ -1044,6 +1054,8 @@ ${buildTimestamp} (${git.commit.id.describe})</span>
                 <artifactId>indriya</artifactId>
                 <url>https://javadoc.io/doc/tech.units/indriya/${indriya.version}</url>
               </link>
+
+              <!-- @formatter:on -->
             </dependencyLinks>
             <!-- NOTE: Disabling offline-links detection prevents their automatic synthesis (which
               is based on the arbitrary construct "{project.url}/apidocs") from interfering with
@@ -2222,6 +2234,8 @@ org.pdfclown.common.build.Builds.runScript(
                 <configuration>
                   <compilerArgs
                       combine.children="append">
+                    <!-- @formatter:off -->
+
                     <!--
                       Compiler (javac)
                     -->
@@ -2231,6 +2245,8 @@ org.pdfclown.common.build.Builds.runScript(
                       Error Prone plugin
                     -->
                     <arg>-Xplugin:ErrorProne ${internal.lint.args.errorprone}</arg>
+
+                    <!-- @formatter:on -->
                   </compilerArgs>
                 </configuration>
               </execution>
@@ -2239,6 +2255,8 @@ org.pdfclown.common.build.Builds.runScript(
                 <configuration>
                   <compilerArgs
                       combine.children="append">
+                    <!-- @formatter:off -->
+
                     <!--
                       Compiler (javac)
                     -->
@@ -2248,6 +2266,8 @@ org.pdfclown.common.build.Builds.runScript(
                       Error Prone plugin
                     -->
                     <arg>-Xplugin:ErrorProne ${internal.lint.args.errorprone} ${internal.lint.args.errorprone.test}</arg>
+
+                    <!-- @formatter:on -->
                   </compilerArgs>
                 </configuration>
               </execution>
