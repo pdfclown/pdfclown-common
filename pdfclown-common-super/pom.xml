@@ -168,7 +168,7 @@
     <!-- NOTE: Because of cyclic dependency between `pdfclown-common-*` modules and their own build
       toolchain, the former cannot be referenced directly by the latter; as a workaround, the
       latest published version (that is, the version previous to the one under construction) MUST be
-      used instead. Conversely, downstream projects, which reference `pdfclown-common-base`, shall
+      used instead. Conversely, inheriting projects, which reference `pdfclown-common-base`, shall
       see this property overridden by the current version, as intended. -->
     <pdfclown-common.version>0.10.0</pdfclown-common.version>
     <picocli.version>4.7.7</picocli.version>
@@ -215,6 +215,7 @@
     <internal.assemblies.basedir>${maven.multiModuleProjectDirectory}/pdfclown-common-build/src/main/resources</internal.assemblies.basedir>
     <internal.assemblies.resource.base>org/pdfclown/common/build/conf/assemblies</internal.assemblies.resource.base>
     <internal.assemblies.unpack.skip>true</internal.assemblies.unpack.skip>
+    <internal.flatten.phase>process-resources</internal.flatten.phase>
     <internal.javadoc.phase>none</internal.javadoc.phase>
     <!-- IMPORTANT: DO NOT REMOVE this empty declaration -->
     <internal.lint.args.Werror/>
@@ -660,7 +661,7 @@
               <goals>
                 <goal>flatten</goal>
               </goals>
-              <phase>process-resources</phase>
+              <phase>${internal.flatten.phase}</phase>
             </execution>
           </executions>
         </plugin>
@@ -1767,50 +1768,72 @@ org.pdfclown.common.build.Builds.runScript(
       </build>
     </profile>
 
-    <!--
-      TODO: Full POMs should be like fat jars, containing all the configuration merged from their
-            ancestor POMs (which should be marked as `@internal` instead). The point is to avoid
-            publishing fragmented POMs when they were split because of internal reasons.
-            Unfortunately, flatten-maven-plugin notoriously reuses Maven's effective POM, which
-            destroys ordering, formatting and documentation comments of the original POM (in
-            particular, the inability to carry along its documentation is inacceptable).
-            Recent version 1.10.0 introduced `flattenRelativePathParent` option, which addresses
-            precisely this use case ("collapses build-only local parent POMs from the source tree
-            into the published POM, so consumers don't need to resolve them." - see release notes at
-            https://github.com/mojohaus/flatten-maven-plugin/releases/tag/1.10.0 and related PR
-            https://github.com/mojohaus/flatten-maven-plugin/pull/524), but it seems to still have a
-            few implementation flaws (for example, it wrongly drops inherited profiles!), including
-            a severe by-design limitation (it still relies on the destructive Maven's effective POM
-            for its merger, so it is not feasible).
+    <profile>
+      <id>@full-pom</id>
+      <!--
+        FULL POM PROFILE
 
-      <profile>
-        <id>@full-pom</id>
-        <activation>
-          <property>
-            <name>packaging</name>
-            <value>pom</value>
-          </property>
-          <file>
-            <exists>.profile.full-pom</exists>
-          </file>
-        </activation>
-        <build>
-          <plugins>
-            <plugin>
-              <groupId>org.codehaus.mojo</groupId>
-              <artifactId>flatten-maven-plugin</artifactId>
-              <configuration>
-                <flattenMode>resolveCiFriendliesOnly</flattenMode>
-                <flattenDependencyMode>inherited</flattenDependencyMode>
-                <pomElements combine.children="append">
-                <build>expand</build>
-                </pomElements>
-              </configuration>
-            </plugin>
-          </plugins>
-        </build>
-      </profile>
-    -->
+        Replaces the original POM with its flattened rendition, merging recursively all the
+        definitions of its local ancestors.
+      -->
+      <activation>
+        <property>
+          <name>packaging</name>
+          <value>pom</value>
+        </property>
+        <file>
+          <exists>.profile.full-pom</exists>
+        </file>
+      </activation>
+      <properties>
+        <!-- Disable generic POM flattening (see `@pom` profile) -->
+        <internal.flatten.phase>none</internal.flatten.phase>
+      </properties>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.codehaus.gmavenplus</groupId>
+            <artifactId>gmavenplus-plugin</artifactId>
+            <executions>
+              <execution>
+                <!--
+                  Replaces the original POM with its flattened rendition, recursively merging all
+                  the definitions of its local ancestors.
+
+                  This ad-hoc implementation stems from the lack of a decent solution in
+                  flatten-maven-plugin, whose reliance on Maven's notorious effective POM (which
+                  destroys the ordering, formatting and documentation comments of the original POM)
+                  makes it unacceptable for this kind of artifact. The recent version 1.10.0
+                  introduced the `flattenRelativePathParent` option, which addresses precisely this
+                  use case ("collapses build-only local parent POMs from the source tree into the
+                  published POM, so consumers don't need to resolve them." - see the release notes
+                  at [1] and the related PR at [2]), but, unfortunately, that new feature still has
+                  severe functional flaws (for example, it wrongly drops inherited profiles), and
+                  (yet again!) it relies on the destructive effective POM.
+
+                  [1] https://github.com/mojohaus/flatten-maven-plugin/releases/tag/1.10.0
+                  [2] https://github.com/mojohaus/flatten-maven-plugin/pull/524
+                -->
+                <id>flatten-parent-pom</id>
+                <goals>
+                  <goal>execute</goal>
+                </goals>
+                <phase>prepare-package</phase>
+                <configuration>
+                  <scripts>
+                    <script><![CDATA[
+org.pdfclown.common.build.Builds.runScript(
+    "${internal.pdfclown-common.buildResourcesDir}/org/pdfclown/common/build/conf/scripts/flatten-parent-pom.groovy",
+    binding)
+]]></script>
+                  </scripts>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
 
     <profile>
       <id>@test-jar</id>

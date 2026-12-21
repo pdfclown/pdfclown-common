@@ -32,18 +32,24 @@ Commit types are defined according to the [common types](https://commitizen-tool
 
 #### Special Cases
 
-These are special cases of commits, with strict message headers:
-
 - **dependency updates** (see also [Dependabot scopes](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference#include)):
-  - **production dependency**:<br>
+  - **production dependency**:\
     `fix(deps): bump *** to X.Y.Z`
-  - **development dependency**:<br>
+  - **development dependency**:\
     `build(deps-dev): bump *** to X.Y.Z`
 - **project version bumps** (see also Commitizen's `cz bump` command):
-  - **project release**:<br>
+  - **project release**:\
     `bump: release version X.Y.Z`
-  - **project development**:<br>
+  - **project development**:\
     `bump: dev version X.Y.Z-SNAPSHOT`
+- **POM changes**:
+  - **features exposed to public use**:\
+    `{feat|fix}(PUBLIC): . . .`\
+    where `PUBLIC` is a public POM module.\
+    IMPORTANT: If the features of an internal POM are exposed by a descendant public POM, the *commit scope MUST correspond to the public POM that inherits those features from the internal one*, despite the implementation is physically inside the latter, as users see only the former (otherwise, the CHANGELOG would confusingly reference an internal module that is absent from the published artifacts)
+  - **features internal to the project**:\
+    `build(INTERNAL): . . .`\
+    where `INTERNAL` is an internal POM module.
 
 ### Commit Scopes
 
