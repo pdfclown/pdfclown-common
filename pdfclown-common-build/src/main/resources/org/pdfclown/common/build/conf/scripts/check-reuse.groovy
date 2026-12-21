@@ -23,20 +23,20 @@
   entries will be registered in `third-party-*.expected.txt` files).
 
   REQUIRES:
-  - org.apache.groovy:groovy-json
-  - org.apache.groovy:groovy-yaml
-  - org.pdfclown:pdfclown-common-util
-  - python 3.13+
-  - reuse 6.2+ (python package)
+    - org.apache.groovy:groovy-json
+    - org.apache.groovy:groovy-yaml
+    - org.pdfclown:pdfclown-common-util
+    - python 3.13+
+    - reuse 6.2+ (python package)
 
   All the configuration is under `/src/conf/check-reuse/`:
-  - `check-reuse.yml`: script settings:
-    - excludes: list of GLOBs to exclude certain files or subdirectories from SPDX evaluation for
-      entry matching in `THIRD-PARTY-NOTICES` file
-    - forbidden-licenses: list of wildcard expressions representing SPDX license identifiers the
-      project assets are not allowed to be under
-  - `third-party-missing.expected.txt`: automatically generated
-  - `third-party-unexpected.expected.txt`: automatically generated
+    - `check-reuse.yml`: script settings:
+      - excludes: list of GLOBs to exclude certain files or subdirectories from SPDX evaluation for
+        entry matching in `THIRD-PARTY-NOTICES` file
+      - forbidden-licenses: list of wildcard expressions representing SPDX license identifiers the
+        project assets are not allowed to be under
+    - `third-party-missing.expected.txt`: automatically generated
+    - `third-party-unexpected.expected.txt`: automatically generated
  */
 
 // REUSE-IgnoreStart

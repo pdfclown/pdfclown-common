@@ -16,16 +16,18 @@
   the output directory at `META-INF/LICENSES`.
 
   BINDING VARIABLES:
-  - outputDir (REQUIRED)
-  - sourceDir (REQUIRED): must be either `{basedir}/src/main` or `{basedir}/src/test`
-  - includes (OPTIONAL): list of GLOBs relative to the source (`java`) or resource (`resources`)
-    level of `sourceDir` (for example, `org/pdfclown/core/test/**`). If undefined, all files under
-    `sourceDir` are included.
+    - outputDir  (REQUIRED)
+    - sourceDir  (REQUIRED)
+                 Must be either `{basedir}/src/main` or `{basedir}/src/test`.
+    - includes   (OPTIONAL)
+                 List of GLOBs relative to the source (`java`) or resource (`resources`) level of
+                 `sourceDir` (for example, `org/pdfclown/core/test/**`). If undefined, all files
+                 under `sourceDir` are included.
 
   REQUIRES:
-  - org.pdfclown:pdfclown-common-util
-  - python 3.13+
-  - reuse 6.2+ (python package)
+    - org.pdfclown:pdfclown-common-util
+    - python 3.13+
+    - reuse 6.2+ (python package)
 
   WARNING: License picking is based on a temporary SPDX report generated on the fly if missing; as
   it could become inadvertently stale, it is recommended to clean the build whenever the codebase

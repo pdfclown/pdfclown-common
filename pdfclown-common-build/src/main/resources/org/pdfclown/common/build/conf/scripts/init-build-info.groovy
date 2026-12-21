@@ -15,9 +15,9 @@
   This script prepares information used during the build.
 
   BINDING VARIABLES:
-  - commitTime (REQUIRED)
-  - commitIdMetadata (REQUIRED)
-  - commitDirty (OPTIONAL)
+    - commitTime        (REQUIRED)
+    - commitIdMetadata  (REQUIRED)
+    - commitDirty       (OPTIONAL)
  */
 
 import java.time.ZonedDateTime

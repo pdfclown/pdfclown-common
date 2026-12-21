@@ -16,11 +16,11 @@
   custom pdfClown.org settings.
 
   BINDING VARIABLES:
-  - resourcesDir (OPTIONAL)
+    - resourcesDir  (OPTIONAL)
 
   REQUIRES:
-  - com.puppycrawl.tools:checkstyle
-  - org.pdfclown:pdfclown-common-util
+    - com.puppycrawl.tools:checkstyle
+    - org.pdfclown:pdfclown-common-util
 
   NOTE: This arrangement is necessary due to license incompatibility (LGPL 2.1 vs LGPL 3.0) which
   prohibits bundling.
@@ -72,7 +72,7 @@ def sourceResource = Resource.of("${CONFIG_FILENAME}.xml")
 def patchResource = Resource.of(
     "${resourcesDirValue}/org/pdfclown/common/build/conf/checkstyle/${CONFIG_FILENAME}.patch.xsl")
 
-// Hardened factories (NOTE: Xmls.Security only LOGS hardening failures; verify them explicitly).
+// Hardened factories.
 DocumentBuilderFactory dbf
 TransformerFactory tf
 try {
