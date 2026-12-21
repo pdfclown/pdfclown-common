@@ -2039,7 +2039,6 @@ org.pdfclown.common.build.Builds.runScript(
       </activation>
       <properties>
         <gpg.skip>true</gpg.skip>
-        <internal.javadoc.phase>none</internal.javadoc.phase>
         <maven.deploy.skip>true</maven.deploy.skip>
         <maven.install.skip>true</maven.install.skip>
       </properties>
