@@ -6,15 +6,19 @@ This document describes how to set up your development environment to build and 
 
 ## Prerequisites
 
-- **JDK 21** (Maven toolchain)
+- **Tool JDK** (Maven execution)
 
-    Once JDK 21 is installed, the corresponding [Maven toolchain MUST be configured](https://maven.apache.org/guides/mini/guide-using-toolchains.html): if the file `${user.home}/.m2/toolchains.xml` is missing or doesn't include an entry for JDK 21, generate it via CLI:
+    The JDK to use for running Maven is specified by the `java` entry in the `/.tool-versions` file of the project.
+
+- **Build JDK** (Maven toolchain)
+
+    The JDK to use for source code compilation and related tasks *currently is the same as Tool JDK*, specified by the `build.jdk` property inside the project POM. Once installed, the corresponding [Maven toolchain must be configured](https://maven.apache.org/guides/mini/guide-using-toolchains.html): if the file `${user.home}/.m2/toolchains.xml` is missing or doesn't include an entry for the version of the Build JDK, generate it via CLI:
 
     ```shell
     ./mvnw toolchains:generate-jdk-toolchains-xml
     ```
 
-    It should contain a `toolchain` entry for JDK 21, that MUST be included in `${user.home}/.m2/toolchains.xml`, like this:
+    The generated configuration should contain a `toolchain` entry for the Build JDK  (say, 21) that must be included in `${user.home}/.m2/toolchains.xml`, like this:
 
     ```xml
     <toolchain>
@@ -23,7 +27,10 @@ This document describes how to set up your development environment to build and 
         <version>21</version>
         . . .
     ```
-- **JDK 17** (source code target)
+- **Target JDK** (source code target)
+
+    The JDK to use for version compatibility of the source code is specified by the `target.jdk` property inside the project POM (also shown by the Java badge in the project README).
+
 - **[Node.js](https://nodejs.org/en)** [[installation instructions](https://nodejs.org/en/download)]
 
     This is required by the [Prettier](https://prettier.io/) formatter integrated in [Spotless](https://github.com/diffplug/spotless/tree/main/plugin-maven) Maven plugin.
