@@ -166,10 +166,12 @@ log.info("[OK] None of the ${allFiles.size()} assets in this project is under fo
 // Extract actual copyright metadata from `THIRD-PARTY-NOTICES`!
 def thirdPartyNoticesFile = new File(rootDir, "THIRD-PARTY-NOTICES.txt")
 def actualCopyrights = new LinkedHashSet<String>() // Keeps insertion order.
-thirdPartyNoticesFile.eachLine {
-  def m = it =~ /(?i)^\s*Copyright:\s*(.+?)\s*$/
-  if (m.find()) {
-    actualCopyrights << m.group(1)
+if (thirdPartyNoticesFile.exists()) {
+  thirdPartyNoticesFile.eachLine {
+    def m = it =~ /(?i)^\s*Copyright:\s*(.+?)\s*$/
+    if (m.find()) {
+      actualCopyrights << m.group(1)
+    }
   }
 }
 
@@ -213,8 +215,12 @@ if (missing || unexpected) {
       unexpected.sort().each { sb << "    + $it\n" }
     }
   }
-  if (missing || unexpected)
+  if (missing || unexpected) {
+    if (!thirdPartyNoticesFile.exists()) {
+      log.warn("`${thirdPartyNoticesFile.name}` file MISSING")
+    }
     throw new IllegalStateException(sb.toString())
+  }
 }
 
 def matching = actualCopyrights.intersect(expectedCopyrights) // true positives
