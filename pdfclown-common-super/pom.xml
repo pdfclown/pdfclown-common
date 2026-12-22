@@ -76,7 +76,7 @@
       more sofisticated scenarios currently not supported, `.tool-versions` file would define only
       the JVM for running Maven, whilst this property would define a toolchain-specific JDK)
       -->
-    <build.jdk>21</build.jdk>
+    <build.jdk>25</build.jdk>
     <!-- Source code API compatibility with the Java platform, corresponding to the version
       specified by `release` javac option (or `source`/`target` javac options, if the former is not
       applicable (for example, because of exports of JDK internals); in such case, `target.jdk.home`
