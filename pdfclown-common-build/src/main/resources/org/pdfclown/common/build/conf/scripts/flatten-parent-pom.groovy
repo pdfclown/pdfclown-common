@@ -79,17 +79,39 @@
       - mailingLists
     - everything else: merged recursively by element name, leaf values are replaced
 
+  Private properties (names beginning with `private.`) are build internals which are not published:
+  after merging, each reference to them (`${...}`, or `@{...}` late replacement) is replaced with
+  their value, and their definitions are removed (together with the comments directly preceding
+  them, and any `<properties>` element left empty).
+
+  As private properties must be constant and project-independent, an exception is thrown if:
+    - a profile overrides a private property with a different value
+    - a private property value resolves to an absolute filesystem path, plain or as `file:` URI
+      (such as `${project.basedir}` or `${user.home}`), which either exists or has an existing
+      ancestor of at least 2 segments; relative paths are ignored
+
+  Orphaned references to private properties, lacking an applicable definition to resolve from, are
+  left as-is, and a warning is logged.
+
   Known limitations:
-    - `<url>` and `<scm>` URLs are not path-adjusted per child like Maven does
-    - `${project.parent.*}` expressions in a parent are NOT rewritten (a warning is logged)
-    - version ranges in `<parent>` are not supported
+    - private properties are inlined from the POM definitions only; overrides from the command line
+      or settings are ignored
+    - references outside the POM (such as in filtered resources) are not rewritten
+    - `<url>` and `<scm>` URLs are NOT path-adjusted per child like Maven does
+    - `${project.parent.*}` expressions in a parent are NOT rewritten (if a remote parent is still
+      inherited from, a warning is logged, otherwise an exception is thrown)
+    - version ranges in `<parent>` are NOT supported
  */
 
+import java.nio.file.Path
+import java.nio.file.Paths
+import java.util.regex.Pattern
 import javax.xml.parsers.DocumentBuilderFactory
 import javax.xml.transform.OutputKeys
 import javax.xml.transform.TransformerFactory
 import javax.xml.transform.dom.DOMSource
 import javax.xml.transform.stream.StreamResult
+import org.apache.maven.plugin.PluginParameterExpressionEvaluator
 import org.eclipse.aether.RepositorySystem
 import org.eclipse.aether.artifact.DefaultArtifact
 import org.eclipse.aether.resolution.ArtifactRequest
@@ -175,15 +197,18 @@ while (true) {
   String v = PomMerger.text(parentEl, 'version')
   File next = local ? findLocalParent(file, parentEl)
       : null // NOTE: Remote POMs never use `<relativePath>`
+  // Local parent (to flatten)?
   if (next != null) {
     log.info("Parent `${g}:${a}:${v}` is LOCAL: ${next}")
   }
-  // Keep remote parent?
+  // Remote parent, to keep?
   else if (!flattenRemote) {
     log.info("Parent `${g}:${a}:${v}` is REMOTE -- keeping it as <parent> (flattenRemotePom is " +
         "false)")
     break
-  } else {
+  }
+  // Remote parent, to flatten.
+  else {
     next = resolveRemoteParent(session, project, g, a, v)
     local = false
     log.info("Parent `${g}:${a}:${v}` is REMOTE: ${next}")
@@ -195,7 +220,7 @@ while (true) {
   2. POM merge (from the root down to the given POM).
  */
 log.info("[2] POM merge")
-def merger = new PomMerger()
+final def merger = new PomMerger()
 Document result = chain.last().doc
 for (int i = chain.size() - 2; i >= 0; i--) {
   log.info("Merging ${chain[i].file.name} into ${chain[i + 1].file}")
@@ -203,38 +228,41 @@ for (int i = chain.size() - 2; i >= 0; i--) {
 }
 
 /*
-  Flattened POM serialization.
+  3. Property flattening.
  */
+log.info("[3] Property flattening")
+
+/*
+  3.1. Private properties.
+
+  Each `private.`-prefixed property is inlined replacing its references, and its definition is
+  removed.
+ */
+def evaluator = new PluginParameterExpressionEvaluator(session, mojoExecution)
+new PrivateProperties(
+    merger: merger,
+    log: log,
+    userProperties: session.userProperties,
+    evaluate: { String name -> evaluator.evaluate('${' + name + '}') }
+).inline(result)
+
+// Serialize flattened POM!
 String encoding = chain.last().doc.xmlEncoding ?: 'UTF-8'
 String xml = PomMerger.serialize(result, encoding)
 
 /*
-  3. Property flattening.
+  3.2. CI-friendly version.
 
-  CI-friendly versions: ${revision} -> resolved project version
+  Project version is inlined replacing `${revision}` references.
  */
-log.info("[3] Property flattening")
 if (xml.contains('${revision}')) {
   String resolved = project.version
-  if (resolved == null || resolved.contains('${')) {
-    log.warn("Cannot resolve `\${revision}`: project version is '${resolved}'")
-  } else {
-    xml = xml.replace('${revision}', resolved)
-    log.info("Replaced `\${revision}` with ${resolved}")
-  }
-}
+  if (resolved == null || resolved.contains('${'))
+    throw new IllegalStateException("Cannot resolve `\${revision}`: project version is " +
+        "'${resolved}'")
 
-/*
-  Property check.
- */
-if (xml.contains('${project.parent.') || xml.contains('${parent.')) {
-  if (PomMerger.first(result.documentElement, 'parent') != null) {
-    log.warn('Flattened POM references ${project.parent.*}; it now refers to the retained remote ' +
-        'parent, which may differ from the flattened local parent it referred to before.')
-  } else {
-    log.warn('Flattened POM still references ${project.parent.*}; those expressions are ' +
-        'meaningless after flattening.')
-  }
+  xml = xml.replace('${revision}', resolved)
+  log.info("* `revision` flattened as '${resolved}'")
 }
 
 /*
@@ -244,6 +272,16 @@ log.info("[4] Flattened POM persistence")
 output.parentFile.mkdirs()
 output.setText(xml, encoding)
 log.info("Flattened ${chain.size()} POM(s) into ${output}")
+
+// Property check.
+if (xml.contains('${project.parent.') || xml.contains('${parent.')) {
+  if (PomMerger.first(result.documentElement, 'parent') != null) {
+    log.warn('Flattened POM references ${project.parent.*}; it now refers to the retained remote ' +
+        'parent, which may differ from the flattened local parent it referred to before')
+  } else
+    throw new IllegalStateException('Flattened POM still references ${project.parent.*}; those ' +
+        'expressions are meaningless after flattening')
+}
 
 /*
   5. Project POM file replacement with flattened POM.
@@ -265,8 +303,12 @@ if (updatePom) {
 
 
 
-// -------------------------------------------------------------------------------------------------
-// -------------------------------------------------------------------------------------------------
+
+
+
+
+
+
 
 /**
  * DOM based, formatting preserving POM merger.
@@ -699,6 +741,200 @@ class PomMerger {
   static String text(Element e, String name) {
     Element c = first(e, name)
     return c == null ? '' : c.textContent.trim()
+  }
+}
+
+/**
+ * Inlines the private properties of a POM, removing their definitions.
+ */
+class PrivateProperties {
+  static final int PATH_ANCESTOR_LEVEL__MIN = 2
+
+  static final String PRIVATE_PROPERTY_PREFIX = 'private.'
+
+  /** Matches `${private.*}` and `@{private.*}`; group 1 is the property name. */
+  static final Pattern PATTERN__PRIVATE_REFERENCE =
+      ~/[$@]\{(${Pattern.quote(PRIVATE_PROPERTY_PREFIX)}[^{}]*)\}/
+
+  /** Matches any interpolation; group 1 is the expression. */
+  static final Pattern PATTERN__REFERENCE =
+      ~/[$@]\{([^{}]*)\}/
+
+  /** Resolves a Maven expression (without delimiters); returns null if unknown. */
+  Closure evaluate
+  def log
+  PomMerger merger
+  /** Command-line properties. */
+  Map userProperties
+
+  private final Set<String> unresolved = new LinkedHashSet<>()
+
+  void inline(Document doc) {
+    Element project = doc.documentElement
+    List<Element> profiles = PomMerger.elements(PomMerger.first(project, 'profiles') ?: project)
+        .findAll { it.nodeName == 'profile' }
+    Map<String, String> global = definitions(project, PRIVATE_PROPERTY_PREFIX)
+
+    Map<String, String> allGlobal = definitions(project, '')
+    checkPaths(global, allGlobal)
+    logFlattening(global, global, '')
+
+    // 1. Replace references to private properties with their resolved values!
+    Map<Element, Map<String, String>> scopes = new IdentityHashMap<>()
+    profiles.each { Element profile ->
+      /*
+        NOTE: Each profile sees its own definitions over the global ones.
+       */
+      String id = PomMerger.text(profile, 'id')
+      Map<String, String> own = definitions(profile, PRIVATE_PROPERTY_PREFIX)
+      own.each { String name, String value ->
+        if (global.containsKey(name) && global[name] != value)
+          throw new IllegalStateException("Profile '${id}' overrides `${name}`: properties " +
+              "varying by profile MUST NOT be prefixed with `${PRIVATE_PROPERTY_PREFIX}`")
+      }
+      checkPaths(own, allGlobal + definitions(profile, ''))
+      scopes.put(profile, global + own)
+      logFlattening(own, global + own, " (profile '${id}')")
+    }
+    replace(project, global, scopes)
+
+    // 2. Remove private property definitions!
+    ([project] + profiles).each { removeDefinitions(it) }
+
+    if (unresolved) {
+      log.warn("ORPHANED private properties (referenced without an applicable definition): " +
+          "${unresolved.join(', ')} -- left as-is")
+    }
+  }
+
+  /**
+   * Rejects definitions which resolve to filesystem paths (see isExistingPath).
+   */
+  private void checkPaths(Map<String, String> definitions, Map<String, String> scope) {
+    definitions.each { String name, String value ->
+      String resolvedValue = value.replaceAll(PATTERN__REFERENCE) { String match, String expression ->
+        resolve(expression, scope, [] as Set) ?: match
+      }
+      if (isExistingPath(resolvedValue))
+        throw new IllegalStateException("`${name}` property value (${resolvedValue}) is rooted " +
+            "in an existing path -- such value is NOT allowed to be flattened")
+    }
+  }
+
+  /**
+   * Replaces the private references in the text, recursively (as values may reference other
+   * private properties).
+   */
+  private String expand(String text, Map<String, String> scope, List<String> path) {
+    return text.replaceAll(PATTERN__PRIVATE_REFERENCE) { String match, String name ->
+      if (path.contains(name))
+        throw new IllegalStateException(
+            "Cyclic property reference: ${(path + name).join(' -> ')}")
+
+      String value = match
+      if (scope.containsKey(name)) {
+        value = expand(scope[name], scope, path + name)
+      } else {
+        unresolved << name
+      }
+      return value
+    }
+  }
+
+  private void logFlattening(Map<String, String> definitions, Map<String, String> scope,
+                             String context) {
+    definitions.each { String name, String value ->
+      log.info("* `${name}`${context} flattened as '${expand(value, scope, [name])}'")
+    }
+  }
+
+  private void removeDefinitions(Element owner) {
+    Element properties = PomMerger.first(owner, 'properties')
+    if (properties == null)
+      return
+
+    List<Element> doomed = PomMerger.elements(properties)
+        .findAll { it.nodeName.startsWith(PRIVATE_PROPERTY_PREFIX) }
+    if (!doomed)
+      return
+
+    doomed.each { merger.removeWithComments(it) }
+    // Drop the element if nothing but whitespace is left.
+    if (PomMerger.children(properties).every { PomMerger.isWs(it) }) {
+      merger.removeWithComments(properties)
+    }
+  }
+
+  private void replace(Node node, Map<String, String> scope,
+                       Map<Element, Map<String, String>> scopes) {
+    if (node instanceof Element) {
+      scope = scopes.get(node) ?: scope
+      for (int i = 0; i < node.attributes.length; i++) {
+        Node attribute = node.attributes.item(i)
+        attribute.nodeValue = expand(attribute.nodeValue, scope, [])
+      }
+      PomMerger.children(node).each { replace(it, scope, scopes) }
+    } else if (node.nodeType == Node.TEXT_NODE || node.nodeType == Node.CDATA_SECTION_NODE) {
+      node.nodeValue = expand(node.nodeValue, scope, [])
+    }
+  }
+
+  /**
+   * Resolves an expression, giving precedence to the command line, then to the merged POM, then to
+   * Maven; returns null if unknown.
+   */
+  private String resolve(String name, Map<String, String> scope, Set<String> visited) {
+    String value = userProperties.get(name)
+    if (value == null) {
+      value = scope.containsKey(name) ? scope[name] : evaluate(name)?.toString()
+    }
+    if (value == null || !visited.add(name))
+      return null
+
+    String result = value.replaceAll(PATTERN__REFERENCE) { String match, String nested ->
+      resolve(nested, scope, visited) ?: match
+    }
+    visited.remove(name)
+    return result
+  }
+
+  private static Map<String, String> definitions(Element owner, String prefix) {
+    Element properties = PomMerger.first(owner, 'properties')
+    if (properties == null)
+      return [:]
+
+    return PomMerger.elements(properties)
+        .findAll { it.nodeName.startsWith(prefix) }
+        .collectEntries { [(it.nodeName): it.textContent.trim()] }
+  }
+
+  /**
+   * Gets whether the value represents an absolute path which either exists or has an existing
+   * ancestor.
+   * <p>Ancestor evaluation ensures that paths yet to be created, such as build output, are detected
+   * too. However, in order to minimize the chance of colliding with values which are not paths, yet
+   * whose syntax accidentally matches actual paths (for example, "/opt/reg/val"), ancestors are
+   * evaluated only as long as they have at least 2 segments.</p>
+   */
+  private static boolean isExistingPath(String value) {
+    String text = value?.trim()
+    if (!text)
+      return false
+
+    Path path
+    try {
+      path = text.startsWith('file:') ? Paths.get(URI.create(text)) : Paths.get(text)
+    } catch (IllegalArgumentException ex) {
+      return false
+    }
+    if (!path.absolute)
+      return false
+
+    for (Path p = path; p != null && p.nameCount >= PATH_ANCESTOR_LEVEL__MIN; p = p.parent) {
+      if (p.toFile().exists())
+        return true
+    }
+    return false
   }
 }
 

@@ -25,7 +25,7 @@
 
   <properties>
     <!-- Suppress local resources path (switch to common resources from classpath) -->
-    <internal.pdfclown-common.buildResourcesDir
+    <private.buildResourcesDir
         combine.self="override"/>
 
     <!-- Assembly unpacking -->
