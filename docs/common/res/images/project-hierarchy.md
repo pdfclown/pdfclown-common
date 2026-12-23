@@ -7,24 +7,24 @@ classDiagram
           plugins
       }
       class _bom_ {
-          <<root : minimal BOM : public>>
+          <<public, BOM, root>>
           dependencies
       }
       class build
       class _deps_ {
-          <<full BOM : public>>
+          <<public, BOM>>
           dependencies
       }
       class lib1
       class lib2
       class libN
       class _parent_ {
-          <<internal>>
+          <<private>>
           dependencies
           plugins
       }
       class _super_ {
-          <<internal>>
+          <<private>>
           plugins
       }
       class util

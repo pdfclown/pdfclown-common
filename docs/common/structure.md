@@ -8,7 +8,7 @@ This document describes how the pdfClown.org projects are structured.
 
 The filesystem structure of pdfClown.org projects MUST follow [Maven's Standard Directory Layout](https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html).
 
-For clarity, [subproject directory names MUST match the `project/artifactID` element](https://www.sonatype.com/blog/2011/01/maven-tip-project-directories-and-artifact-ids) in their respective pom.xml; the same applies to the `project/name` element:
+For clarity, [subproject directory names MUST match the `project/artifactId` element](https://www.sonatype.com/blog/2011/01/maven-tip-project-directories-and-artifact-ids) in their respective pom.xml; the same applies to the `project/name` element:
 
     <name>${project.artifactId}</name>
 
@@ -19,8 +19,8 @@ A pdfClown.org project MUST be defined according to this hierarchy:
 ![Image](res/images/project-hierarchy.svg)
 
 **Legend:**
-- _italic style_ denotes **subprojects with "pom" packaging** (assimilated to abstract classes)
-- `<<private>>` stereotype denotes **private artifacts** (that is, not published, consumed only internally to the project hierarchy)
+- _italic style_ denotes **subprojects with "pom" packaging** (akin to abstract classes)
+- `<<private>>` stereotype denotes **internal artifacts** (that is, not published, consumed only internally to the project hierarchy)
 - `<<public>>` stereotype denotes **published artifacts** (that is, consumed also externally to the project hierarchy)
 - properties represent **declarations** (for example `dependencies`, `plugins`)
 - solid arrow lines represent **Maven `parent` (inheritance) relationships**, pointing from child to parent
@@ -64,7 +64,7 @@ A pdfClown.org project MUST be defined according to this hierarchy:
 <tr>
   <td><code>deps</code></td>
   <td>:gear:<br/>full BOM</td>
-  <td>Declares all the dependency used in the project hierarchy, including those in <code>bom</code>.</td>
+  <td>Declares all the dependencies used in the project hierarchy, including those in <code>bom</code>.</td>
   <td>:satellite:</td>
   <td><a href="../pdfclown-common-deps/pom.xml"><code>pdfclown-common-deps</code></a></td>
 </tr>
@@ -95,7 +95,7 @@ A pdfClown.org project MUST be defined according to this hierarchy:
 <tr>
   <td><code>(lib*)</code></td>
   <td>:package:<br/>binary artifacts</td>
-  <td>Any other concrete (that is, non-`pom` packaging) module inside the project hierarchy.</td>
+  <td>Any other concrete (that is, non-<code>pom</code> packaging) module inside the project hierarchy.</td>
   <td>:satellite:</td>
   <td>—</td>
 </tr>
@@ -111,7 +111,7 @@ A pdfClown.org project MUST be defined according to this hierarchy:
 </tr>
 </table>
 
-The notorious verbosity of Maven configuration is prone to quickly degenerate into a cluttered mess of plugin and dependency declarations and references. The following guidelines are meant to define a healthy structure, and are at the basis of the hierarchy here-above illustrated:
+The notorious verbosity of Maven configuration is prone to quickly degenerate into a cluttered mess of plugin and dependency declarations and references. The following guidelines are meant to define a healthy structure, and underlie the hierarchy illustrated above:
 
 - **plugin and dependency declarations** MUST be decoupled to take advantage of inheritance and import mechanisms, and MUST be pushed as high as possible in the inheritance hierarchy for appropriate reuse:
   - **plugins** are declared in:
@@ -120,6 +120,6 @@ The notorious verbosity of Maven configuration is prone to quickly degenerate in
     - `base` — for configuration shared _only externally_ to the project
   - **dependencies** are declared in BOM (Bill of Materials) subprojects only:
     - `bom` — for _dependencies corresponding to subprojects within_ the project hierarchy
-    - `deps` — for _all the dependencies_ of the project hierarchy, `bom` inclusive
+    - `deps` — for _all the dependencies_ of the project hierarchy, including those in `bom`
 - **plugin and dependency references** MUST be pushed as low as possible in the inheritance hierarchy
 - **artifacts of private subprojects** (like `parent`) are neither installed nor published, implying that the artifacts of their child subprojects MUST flatten them
