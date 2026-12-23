@@ -91,11 +91,10 @@
       define `maven.compiler.source` and `maven.compiler.target` properties instead of
       `maven.compiler.release` -->
     <target.jdk.home/>
-    <!-- Base URL path of the project's official repository - for example,
-      `github.com/pdfclown/pdfclown-common` -->
-    <projectUrlBasePath/>
+    <!-- Base URL path of the project's official repository  -->
+    <projectUrlBasePath>github.com/pdfclown/pdfclown-common</projectUrlBasePath>
     <!-- Copyright holder -->
-    <copyrightHolder/>
+    <copyrightHolder>Stefano Chizzolini and contributors</copyrightHolder>
 
     <!--
       PROJECT-SPECIFIC PROPERTIES
