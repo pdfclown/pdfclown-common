@@ -6,13 +6,26 @@ This document describes how to set up your development environment to build and 
 
 ## Prerequisites
 
-- **Tool JDK** (Maven execution)
+> [!TIP]
+> Java projects require JDK to be locally installed in order to build (see bullet list below).
+>
+> The common vendor-neutral JDK distribution is Eclipse Temurin®:\
+> https://adoptium.net/temurin/releases
+>
+> Check also your package manager (if any) for JDKs available in your environment.
+>
+> For more information about available JDK distributions, see https://whichjdk.com/
 
-    The JDK to use for running Maven is specified by the `java` entry in the `/.tool-versions` file of the project.
+
+- **Tool JDK** (Maven process)
+
+    The JDK to use for running Maven is specified by the `java` entry in the `/.tool-versions` file of the project (currently, it is the same as Build JDK).
 
 - **Build JDK** (Maven toolchain)
 
-    The JDK to use for source code compilation and related tasks *currently is the same as Tool JDK*, specified by the `build.jdk` property inside the project POM. Once installed, the corresponding [Maven toolchain must be configured](https://maven.apache.org/guides/mini/guide-using-toolchains.html): if the file `${user.home}/.m2/toolchains.xml` is missing or doesn't include an entry for the version of the Build JDK, generate it via CLI:
+    The JDK to use for source code compilation and related tasks is specified by the `build.jdk` property inside the project POM (ideally, it should be the same as Target JDK, but build components may require a later version).
+
+    Once installed, the corresponding [Maven toolchain must be configured](https://maven.apache.org/guides/mini/guide-using-toolchains.html): if the file `${user.home}/.m2/toolchains.xml` is missing or doesn't include an entry for the version of the Build JDK, generate it via CLI:
 
     ```shell
     ./mvnw toolchains:generate-jdk-toolchains-xml
@@ -29,7 +42,7 @@ This document describes how to set up your development environment to build and 
     ```
 - **Target JDK** (source code target)
 
-    The JDK to use for version compatibility of the source code is specified by the `target.jdk` property inside the project POM (also shown by the Java badge in the project README).
+    The JDK to use for platform API and binary compatibility of the source code is specified by the `target.jdk` property inside the project POM (also shown by the Java badge in the project README).
 
 - **[Node.js](https://nodejs.org/en)** [[installation instructions](https://nodejs.org/en/download)]
 
