@@ -172,8 +172,8 @@ div.block {
   font-family: inherit;
 }
 
-div.block td,
-div.block th {
+section td,
+section th {
   border: 1px solid grey;
   padding: 1em;
 }
