@@ -1926,6 +1926,22 @@ org.pdfclown.common.build.Builds.runScript("${private.buildResourcesDir}/org/pdf
                   <subpackages>${testJarPackages}</subpackages>
 
                   <overview>src/test/javadoc/overview.html</overview>
+
+                  <offlineLinks>
+                    <offlineLink>
+                      <url>https://javadoc.io/doc/${project.groupId}/${project.artifactId}/${project.version}</url>
+                      <location>${project.build.directory}/reports/apidocs</location>
+                    </offlineLink>
+                  </offlineLinks>
+
+                  <!-- `outputDirectory` specified as workaround to a linkage issue against main
+                    code types (see [1]).
+
+                    [1] https://github.com/apache/maven-javadoc-plugin/issues/1507
+
+                    TODO: remove once solved, and restore regular fileSet directory
+                    `${project.build.directory}/reports/testapidocs` in `test-javadoc.xml` -->
+                  <outputDirectory>${project.build.directory}/test-reports</outputDirectory>
                 </configuration>
               </execution>
             </executions>

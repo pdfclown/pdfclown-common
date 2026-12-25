@@ -23,7 +23,7 @@
 
     <!-- Javadoc contents -->
     <fileSet>
-      <directory>${project.build.directory}/reports/testapidocs</directory>
+      <directory>${project.build.directory}/test-reports/testapidocs</directory>
       <outputDirectory>/</outputDirectory>
     </fileSet>
   </fileSets>
