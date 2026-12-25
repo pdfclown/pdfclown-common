@@ -199,19 +199,19 @@ while (true) {
       : null // NOTE: Remote POMs never use `<relativePath>`
   // Local parent (to flatten)?
   if (next != null) {
-    log.info("Parent `${g}:${a}:${v}` is LOCAL: ${next}")
+    log.info("* parent `${g}:${a}:${v}` is LOCAL (to merge): ${next}")
   }
   // Remote parent, to keep?
   else if (!flattenRemote) {
-    log.info("Parent `${g}:${a}:${v}` is REMOTE -- keeping it as <parent> (flattenRemotePom is " +
-        "false)")
+    log.info("* parent `${g}:${a}:${v}` is REMOTE (to keep as <parent> -- `flattenRemotePom` " +
+        "property is false)")
     break
   }
   // Remote parent, to flatten.
   else {
     next = resolveRemoteParent(session, project, g, a, v)
     local = false
-    log.info("Parent `${g}:${a}:${v}` is REMOTE: ${next}")
+    log.info("* parent `${g}:${a}:${v}` is REMOTE (to merge): ${next}")
   }
   file = next
 }
@@ -223,7 +223,7 @@ log.info("[2] POM merge")
 final def merger = new PomMerger()
 Document result = chain.last().doc
 for (int i = chain.size() - 2; i >= 0; i--) {
-  log.info("Merging ${chain[i].file.name} into ${chain[i + 1].file}")
+  log.info("* ${chain[i].file} --> ${chain[i + 1].file}")
   result = merger.merge(result, chain[i].doc)
 }
 
@@ -262,7 +262,7 @@ if (xml.contains('${revision}')) {
         "'${resolved}'")
 
   xml = xml.replace('${revision}', resolved)
-  log.info("* `revision` flattened as '${resolved}'")
+  log.info("* `revision` flattened as \"${resolved}\"")
 }
 
 /*
@@ -271,7 +271,7 @@ if (xml.contains('${revision}')) {
 log.info("[4] Flattened POM persistence")
 output.parentFile.mkdirs()
 output.setText(xml, encoding)
-log.info("Flattened ${chain.size()} POM(s) into ${output}")
+log.info("${chain.size()} POM(s) flattened into ${output}")
 
 // Property check.
 if (xml.contains('${project.parent.') || xml.contains('${parent.')) {
@@ -289,7 +289,7 @@ if (xml.contains('${project.parent.') || xml.contains('${parent.')) {
   Makes install/deploy the flattened POM instead of the original one.
  */
 if (updatePom) {
-  log.info("[5] Project POM file replacement with flattened POM")
+  log.info("[5] Project POM file replacement")
   if (givenPom.canonicalFile == project.file.canonicalFile) {
     /*
       NOTE: `setPomFile` changes only `MavenProject.file`; `setFile` would also change `basedir`.
@@ -844,7 +844,7 @@ class PrivateProperties {
   private void logFlattening(Map<String, String> definitions, Map<String, String> scope,
                              String context) {
     definitions.each { String name, String value ->
-      log.info("* `${name}`${context} flattened as '${expand(value, scope, [name])}'")
+      log.info("* `${name}`${context} flattened as \"${expand(value, scope, [name])}\"")
     }
   }
 
