@@ -12,7 +12,7 @@ For clarity, [subproject directory names MUST match the `project/artifactId` ele
 
     <name>${project.artifactId}</name>
 
-## Project Hierarchy
+## Project hierarchy
 
 A pdfClown.org project MUST be defined according to this hierarchy:
 
@@ -36,48 +36,49 @@ A pdfClown.org project MUST be defined according to this hierarchy:
 </tr>
 <tr>
   <td><code>base</code></td>
-  <td>:wrench:<br/>public parent</td>
+  <td>:wrench:<br>public parent</td>
   <td>Build configuration meant to be reused outside the project hierarchy via inheritance.</td>
   <td>:satellite:</td>
   <td><a href="../pdfclown-common-base/pom.xml"><code>pdfclown&#x2011;common&#x2011;base</code></a></td>
 </tr>
 <tr>
   <td rowspan="2"><code>bom</code></td>
-  <td>:gear:<br/>minimal BOM</td>
-  <td>Declares its subprojects (Maven reactor) and the corresponding dependencies, meant to be reused via import.
+  <td>:gear:<br>minimal BOM</td>
+  <td>Declares the components (dependencies) corresponding to its subprojects, meant to be reused via import.
   <p>Any third-party dependency is declared by <code>deps</code>.</p></td>
   <td>:satellite:</td>
   <td rowspan="2"><a href="../pom.xml"><code>pdfclown&#x2011;common&#x2011;bom</code></a></td>
 </tr>
 <tr>
-  <td>:wrench:<br/>root project</td>
-  <td>Any build configuration is inherited from either <code>super</code> (if present) or a parent external to the project hierarchy.</td>
+  <td>:wrench:<br>Maven reactor (root project)</td>
+  <td>Declares its subprojects.
+<p>Any build configuration is inherited from either <code>super</code> (if present) or a parent external to the project hierarchy.</p></td>
   <td>:lock:</td>
 </tr>
 <tr>
   <td><code>build</code></td>
-  <td>:package:<br/>binary artifact</td>
-  <td>Library providing common configuration, resources and utilities for the building process.</td>
+  <td>:package:<br>binary artifact</td>
+  <td>Library providing common configuration, resources and utilities for the build process.</td>
   <td>:satellite:</td>
   <td><a href="../pdfclown-common-build/pom.xml"><code>pdfclown&#x2011;common&#x2011;build</code></a></td>
 </tr>
 <tr>
   <td><code>deps</code></td>
-  <td>:gear:<br/>full BOM</td>
+  <td>:gear:<br>full BOM</td>
   <td>Declares all the dependencies used in the project hierarchy, including those in <code>bom</code>.</td>
   <td>:satellite:</td>
   <td><a href="../pdfclown-common-deps/pom.xml"><code>pdfclown-common-deps</code></a></td>
 </tr>
 <tr>
   <td><code>parent</code></td>
-  <td>:wrench::gear:<br/>private parent</td>
-  <td>Build configuration and dependencies meant to be reused inside the project hierarchy via inheritance by all the concrete subprojects.</td>
+  <td>:wrench::gear:<br>private parent</td>
+  <td>Build configuration and dependencies meant to be reused inside the project hierarchy via inheritance by all the binary (that is, non-<code>pom</code> packaging) subprojects.</td>
   <td>:lock:</td>
   <td><a href="../pdfclown-common-parent/pom.xml"><code>pdfclown&#x2011;common&#x2011;parent</code></a></td>
 </tr>
 <tr>
   <td rowspan="2"><code>super</code></td>
-  <td rowspan="2">:wrench:<br/>private super&#x2011;parent</td>
+  <td rowspan="2">:wrench:<br>private super&#x2011;parent</td>
   <td>Build configuration meant to be inherited by <code>bom</code> as an alternative to a parent from an external project, if the latter is missing or needs to be customized (in such case, the parent from an external project is inherited by <code>super</code>).</td>
   <td rowspan="2">:lock:</td>
   <td rowspan="2"><a href="../pdfclown-common-super/pom.xml"><code>pdfclown&#x2011;common&#x2011;super</code></a></td>
@@ -87,15 +88,15 @@ A pdfClown.org project MUST be defined according to this hierarchy:
 </tr>
 <tr>
   <td><code>util</code></td>
-  <td>:package:<br/>binary artifact</td>
+  <td>:package:<br>binary artifact</td>
   <td>Library providing common utilities.</td>
   <td>:satellite:</td>
   <td><a href="../pdfclown-common-util/pom.xml"><code>pdfclown&#x2011;common&#x2011;util</code></a></td>
 </tr>
 <tr>
   <td><code>(lib*)</code></td>
-  <td>:package:<br/>binary artifacts</td>
-  <td>Any other concrete (that is, non-<code>pom</code> packaging) module inside the project hierarchy.</td>
+  <td>:package:<br>binary artifacts</td>
+  <td>Any other binary (that is, non-<code>pom</code> packaging) subproject.</td>
   <td>:satellite:</td>
   <td>—</td>
 </tr>
@@ -104,7 +105,7 @@ A pdfClown.org project MUST be defined according to this hierarchy:
 </tr>
 <tr>
   <td><code>(external&#x2011;root*)</code></td>
-  <td>:wrench:<br/>external children</td>
+  <td>:wrench:<br>external children</td>
   <td>Root projects outside the project hierarchy (that is, external projects consuming the published <code>base</code> subproject).</td>
   <td>—</td>
   <td>—</td>
