@@ -21,8 +21,8 @@ p {
 .legal-copy {
   border-top: 2px solid #869ab2;
   line-height: 1.5;
-	margin: 50px 0 0;
-	padding: 10px 0 0;
+  margin: 50px 0 0;
+  padding: 10px 0 0;
 }
 
 /*
@@ -52,7 +52,6 @@ ul.nav-list {
 ul.nav-list li {
   padding: 7px 15px;
 }
-
 
 ol.sub-nav-list li {
   padding-top: 0;
@@ -252,10 +251,10 @@ div.table-tabs > button {
 .top-nav {
   height: auto;
 }
-.nav-content{
+.nav-content {
   height: auto;
 }
-div.top-nav > div.nav-content{
+div.top-nav > div.nav-content {
   margin: 0;
 }
 div.sub-nav {
@@ -265,7 +264,7 @@ div.sub-nav > div.nav-content {
   margin: 0 10px;
 }
 .sub-nav .nav-list-search {
-	padding: 8px 15px;
+  padding: 8px 15px;
 }
 ol.sub-nav-list {
   padding: initial;
@@ -276,20 +275,18 @@ ol.sub-nav-list {
 }
 
 div.main-grid {
-	margin: 0;
+  margin: 0;
 }
 .main-grid nav.toc div.toc-header {
-	padding: 10px;
+  padding: 10px;
 }
 .main-grid nav.toc > ol.toc-list {
-	padding-left: 0;
+  padding-left: 0;
 }
 
 footer hr {
   display: none;
 }
-
-
 
 /*
   TODO: temporary fix until jada 0.6.0 is available
