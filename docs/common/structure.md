@@ -44,7 +44,7 @@ A pdfClown.org project MUST be defined according to this hierarchy:
 <tr>
   <td rowspan="2"><code>bom</code></td>
   <td>:gear:<br>minimal BOM</td>
-  <td>Declares the components (dependencies) corresponding to its subprojects, meant to be reused via import.
+  <td>Declares the components corresponding to its subprojects, for consumers to import and use as dependencies.
   <p>Any third-party dependency is declared by <code>deps</code>.</p></td>
   <td>:satellite:</td>
   <td rowspan="2"><a href="../pom.xml"><code>pdfclown&#x2011;common&#x2011;bom</code></a></td>
@@ -65,7 +65,7 @@ A pdfClown.org project MUST be defined according to this hierarchy:
 <tr>
   <td><code>deps</code></td>
   <td>:gear:<br>full BOM</td>
-  <td>Declares all the dependencies used in the project hierarchy, including those in <code>bom</code>.</td>
+  <td>Declares all the dependencies of the project hierarchy, including those in <code>bom</code>, for consumers to import and use.</td>
   <td>:satellite:</td>
   <td><a href="../pdfclown-common-deps/pom.xml"><code>pdfclown-common-deps</code></a></td>
 </tr>
