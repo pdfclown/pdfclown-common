@@ -50,7 +50,7 @@ A pdfClown.org project MUST be defined according to this hierarchy:
   <td rowspan="2"><a href="../pom.xml"><code>pdfclown&#x2011;common&#x2011;bom</code></a></td>
 </tr>
 <tr>
-  <td>:wrench::atom_symbol:<br>Maven reactor (root project)</td>
+  <td>:atom_symbol::wrench:<br>Maven reactor (root project)</td>
   <td>Declares its subprojects.
 <p>Any build configuration is inherited from either <code>super</code> (if present) or a parent external to the project hierarchy.</p></td>
   <td>:lock:</td>
