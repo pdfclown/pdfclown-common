@@ -231,3 +231,7 @@ div.inherited-list h3 {
   right: 20px;
   top: 8px;
 }
+
+div.type-signature {
+  display: flow-root;
+}

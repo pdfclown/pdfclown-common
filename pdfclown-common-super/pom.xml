@@ -867,8 +867,8 @@
               despite its default path should be just this one -->
             <overview>${basedir}/src/main/javadoc/overview.html</overview>
             <top><![CDATA[
-<link rel="stylesheet" type="text/css" href="{@docRoot}/resources/highlight/prism.css">
-<script src="{@docRoot}/resources/highlight/prism.js"></script>
+<link rel="stylesheet" type="text/css" href="{@docRoot}/resource-files/lib/highlight/prism.css">
+<script src="{@docRoot}/resource-files/lib/highlight/prism.js"></script>
 ]]></top>
             <bottom><![CDATA[
 <span class="footer-right"><a href="https://search.maven.org/artifact/${project.groupId}/${project.artifactId}/${project.version}/jar">${project.groupId}:${project.artifactId}:${project.version}</a><br>
