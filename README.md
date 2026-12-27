@@ -1,6 +1,6 @@
 <h1 align="center">
 <picture>
-<img alt="logo" src="src/main/javadoc/jada/attach/common/resources/images/logo.png" width="125">
+<img alt="logo" src="src/main/javadoc/jada/attach/common/resource-files/images/logo.png" width="125">
 </picture><br>pdfClown Common
 </h1>
 
