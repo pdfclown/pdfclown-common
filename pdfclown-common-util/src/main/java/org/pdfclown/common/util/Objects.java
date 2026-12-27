@@ -1423,6 +1423,7 @@ public final class Objects {
    * behaves like {@link #sqnd(String)}, otherwise strips the {@code packageName}.
    * </p>
    *
+   * @return {@value Strings#NULL}, if {@code typeName} is undefined.
    * @throws IllegalArgumentException
    *           if {@code packageName} is needed for resolution yet incompatible with
    *           {@code typeName}.
