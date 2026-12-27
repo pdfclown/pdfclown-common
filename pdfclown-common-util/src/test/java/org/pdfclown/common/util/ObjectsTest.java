@@ -18,6 +18,9 @@ import static java.util.stream.Collectors.toList;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsInRelativeOrder;
 import static org.hamcrest.Matchers.hasItem;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.pdfclown.common.build.test.assertion.Verifiers.COMBINATION;
 import static org.pdfclown.common.build.test.assertion.Verifiers.TUPLE;
 import static org.pdfclown.common.util.Strings.EMPTY;
@@ -40,6 +43,9 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.pdfclown.common.util.__test.BaseTest;
 import org.pdfclown.common.util.collect.Comparators.HierarchicalTypeComparator;
 import org.pdfclown.common.util.collect.XtList;
@@ -470,6 +476,63 @@ class ObjectsTest extends BaseTest {
         List.of("typename"),
         // typename
         QN_TYPENAMES);
+  }
+
+  /** Binary names are unambiguous, so even an incompatible packageName is ignored. */
+  @ParameterizedTest
+  @CsvSource({
+      "java.util.Map$Entry,  java.util,  Map.Entry",
+      "java.util.Map$Entry,  unrelated,  Map.Entry",
+      "java.util.Map$Entry,  '',         Map.Entry",
+      "Map$Entry,            '',         Map.Entry",
+      "Map$Entry,            Map$Entry,  Map.Entry",
+      "a.b.Outer$Mid$Inner,  a.b,        Outer.Mid.Inner",
+      "Outer$Inner,          a.b,        Outer.Inner"
+  })
+  void sqnd_String_String__binaryName(String typeName, String packageName, String expected) {
+    assertEquals(expected, Objects.sqnd(typeName, packageName));
+    assertEquals(Objects.sqnd(typeName), Objects.sqnd(typeName, packageName));
+  }
+
+  /** Without binary separators, an empty package leaves the name untouched. */
+  @ParameterizedTest
+  @ValueSource(strings = { "", "String", "Map.Entry", "java.util.Map" })
+  void sqnd_String_String__emptyPackageName(String typeName) {
+    assertEquals(typeName, Objects.sqnd(typeName, ""));
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+      "java.util.Map,  java.io", // different package
+      "java.util.Map,  util", // inner segment, not a prefix
+      "java.utils.Map, java.util", // prefix not ending on a segment boundary
+      "java.util.Map,  java.util.", // trailing dot
+      "java.util,      java.util.Map", // package longer than type name
+      "java.util,      java.util", // package equal to type name
+      "'',             java.util" // empty type name
+  })
+  void sqnd_String_String__incompatiblePackageName(String typeName, String packageName) {
+    var ex = assertThrows(IllegalArgumentException.class,
+        () -> Objects.sqnd(typeName, packageName));
+    assertTrue(ex.getMessage().contains("packageName"), ex.getMessage());
+  }
+
+  @ParameterizedTest(name = "[{index}] packageName=''{0}''")
+  @ValueSource(strings = { "", "java.util", "unrelated" })
+  void sqnd_String_String__nullTypeName(String packageName) {
+    assertEquals("null", Objects.sqnd(null, packageName));
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+      "java.lang.String,     java.lang, String",
+      "java.util.Map.Entry,  java.util, Map.Entry",
+      "java.util.Map,        java,      util.Map",
+      "a.B,                  a,         B"
+  })
+  void sqnd_String_String__packageNameStripped(String typeName, String packageName,
+      String expected) {
+    assertEquals(expected, Objects.sqnd(typeName, packageName));
   }
 
   @Test

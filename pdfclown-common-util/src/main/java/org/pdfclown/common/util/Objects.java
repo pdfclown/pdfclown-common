@@ -33,6 +33,7 @@ import static org.pdfclown.common.util.Chars.SQUOTE;
 import static org.pdfclown.common.util.Conditions.requireNonNullElseThrow;
 import static org.pdfclown.common.util.Exceptions.missing;
 import static org.pdfclown.common.util.Exceptions.runtime;
+import static org.pdfclown.common.util.Exceptions.wrongArg;
 import static org.pdfclown.common.util.Numbers.parseNumber;
 import static org.pdfclown.common.util.Strings.EMPTY;
 import static org.pdfclown.common.util.Strings.NULL;
@@ -807,7 +808,7 @@ public final class Objects {
    * Gets the dotted fully-qualified class name of an object.
    * <p>
    * The {@linkplain Class#getName() class name}, resolved via {@link #asType(Object)}, has its
-   * inner-class separators ($) replaced with dots (for example,
+   * inner-class binary name separators ($) replaced with dots (for example,
    * {@code org.pdfclown.common.util.Objects$ClassXCastException} returns
    * {@code "org.pdfclown.common.util.Objects.ClassXCastException"}).
    * </p>
@@ -822,7 +823,7 @@ public final class Objects {
   }
 
   /**
-   * Ensures a class name has inner-class separators ($) replaced with dots.
+   * Ensures a class name has inner-class binary name separators ($) replaced with dots.
    * <p>
    * No syntactic check is applied to {@code typeName}.
    * </p>
@@ -1253,7 +1254,7 @@ public final class Objects {
   }
 
   /**
-   * Shortens a class name.
+   * Gets the shortened representation of a class name.
    * <p>
    * {@code typeName} has each package segment reduced to its initial character (for example,
    * {@code "org.pdfclown.common.util.Objects$ClassXCastException"} returns
@@ -1273,8 +1274,9 @@ public final class Objects {
    * Gets the shortened dotted fully-qualified class name of an object.
    * <p>
    * The {@linkplain Class#getName() class name}, resolved via {@link #asType(Object)}, has each
-   * package segment reduced to its initial character, then its inner-class separators ($) replaced
-   * with dots (for example, {@code org.pdfclown.common.util.Objects$ClassXCastException} returns
+   * package segment reduced to its initial character, then its inner-class binary name separators
+   * ($) replaced with dots (for example,
+   * {@code org.pdfclown.common.util.Objects$ClassXCastException} returns
    * {@code "o.p.c.u.Objects.ClassXCastException"}).
    * </p>
    *
@@ -1289,10 +1291,10 @@ public final class Objects {
   }
 
   /**
-   * Shortens a class name, ensuring its inner-class separators ($) are replaced with dots.
+   * Gets the shortened dotted representation of a class name.
    * <p>
    * {@code typeName} has each package segment reduced to its initial character, then its
-   * inner-class separators ($) replaced with dots (for example,
+   * inner-class binary name separators ($) replaced with dots (for example,
    * {@code "org.pdfclown.common.util.Objects$ClassXCastException"} returns
    * {@code "o.p.c.u.Objects.ClassXCastException"}). No syntactic check is applied.
    * </p>
@@ -1360,7 +1362,7 @@ public final class Objects {
   }
 
   /**
-   * Gets the simply-qualified class name from a generic class name.
+   * Gets the simply-qualified class name from a binary class name.
    * <p>
    * Corresponds to the {@linkplain Class#getSimpleName() simple class name} qualified with its
    * enclosing classes till the top level (for example,
@@ -1380,9 +1382,10 @@ public final class Objects {
    * Gets the dotted simply-qualified class name of an object.
    * <p>
    * The {@linkplain Class#getSimpleName() simple class name}, resolved via {@link #asType(Object)},
-   * is qualified with its enclosing classes till the top level, replacing inner-class separators
-   * ($) with dots (for example, {@code org.pdfclown.common.util.Objects$ClassXCastException}
-   * returns {@code "Objects.ClassXCastException"}).
+   * is qualified with its enclosing classes till the top level, replacing inner-class binary name
+   * separators ($) with dots (for example,
+   * {@code org.pdfclown.common.util.Objects$ClassXCastException} returns
+   * {@code "Objects.ClassXCastException"}).
    * </p>
    *
    * @return {@value Strings#NULL}, if {@code obj} is undefined.
@@ -1395,11 +1398,11 @@ public final class Objects {
   }
 
   /**
-   * Gets the dotted simply-qualified class name from a generic class name.
+   * Gets the dotted simply-qualified class name from a binary class name.
    * <p>
    * Corresponds to the {@linkplain Class#getSimpleName() simple class name} qualified with its
-   * enclosing classes till the top level, replacing inner-class separators ($) with dots (for
-   * example, {@code "org.pdfclown.common.util.Objects$ClassXCastException"} returns
+   * enclosing classes till the top level, replacing inner-class binary name separators ($) with
+   * dots (for example, {@code "org.pdfclown.common.util.Objects$ClassXCastException"} returns
    * {@code "Objects.ClassXCastException"}). No syntactic check is applied.
    * </p>
    *
@@ -1410,6 +1413,33 @@ public final class Objects {
    */
   public static String sqnd(@Nullable String typeName) {
     return doSqn(typeName, true);
+  }
+
+  /**
+   * Gets the dotted simply-qualified class name from a generic class name.
+   * <p>
+   * Corresponds to the {@linkplain Class#getSimpleName() simple class name} qualified with its
+   * enclosing classes till the top level; if it contains any inner-class binary name separator ($),
+   * behaves like {@link #sqnd(String)}, otherwise strips the {@code packageName}.
+   * </p>
+   *
+   * @throws IllegalArgumentException
+   *           if {@code packageName} is needed for resolution yet incompatible with
+   *           {@code typeName}.
+   */
+  public static String sqnd(@Nullable String typeName, String packageName) {
+    if (typeName == null)
+      return NULL;
+    else if (found(typeName.indexOf(DOLLAR)))
+      return sqnd(typeName);
+    else if (packageName.isEmpty())
+      return typeName;
+    else if (typeName.length() > packageName.length() && typeName.startsWith(packageName)
+        && typeName.charAt(packageName.length()) == DOT)
+      return typeName.substring(packageName.length() + 1);
+    else
+      throw wrongArg("packageName", packageName, "incompatible with `typeName` ({})",
+          textLiteral(typeName));
   }
 
   /**
