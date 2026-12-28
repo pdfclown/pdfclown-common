@@ -38,9 +38,10 @@ import tech.units.indriya.quantity.Quantities;
  * </p>
  * <ul>
  * <li>{@linkplain #getQuantityType() quantity type} resolution</li>
- * <li>direct quantity value conversion {@linkplain #to(Unit, double) to} and
- * {@linkplain #from(Unit, double) from} this unit (useful any time explicit quantity instantiation
- * is unnecessary)</li>
+ * <li>{@linkplain #get(Number) quantity instantiation}</li>
+ * <li>quantity value conversion {@linkplain #to(Unit, double) to} and
+ * {@linkplain #from(Unit, double) from} this unit (useful when explicit quantity instantiation is
+ * unnecessary)</li>
  * </ul>
  *
  * @param <Q>
