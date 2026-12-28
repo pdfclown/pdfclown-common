@@ -164,14 +164,15 @@
     <log4j.version>2.26.1</log4j.version>
     <mockito.version>5.25.0</mockito.version>
     <org.osgi.annotation.versioning.version>1.1.2</org.osgi.annotation.versioning.version>
+    <picocli.version>4.7.7</picocli.version>
+    <slf4j.version>2.0.20</slf4j.version>
+
     <!-- NOTE: Because of cyclic dependency between `pdfclown-common-*` modules and their own build
       toolchain, the former cannot be referenced directly by the latter; as a workaround, the
       latest published version (that is, the version previous to the one under construction) MUST be
       used instead. Conversely, inheriting projects, which reference `pdfclown-common-base`, shall
       see this property overridden by the current version, as intended. -->
-    <pdfclown-common.version>0.10.0</pdfclown-common.version>
-    <picocli.version>4.7.7</picocli.version>
-    <slf4j.version>2.0.20</slf4j.version>
+    <private.pdfclown-common.version>0.10.0</private.pdfclown-common.version>
 
     <!--
       PLUGIN VERSIONS
@@ -359,12 +360,12 @@
             <dependency>
               <groupId>org.pdfclown</groupId>
               <artifactId>pdfclown-common-build</artifactId>
-              <version>${pdfclown-common.version}</version>
+              <version>${private.pdfclown-common.version}</version>
             </dependency>
             <dependency>
               <groupId>org.pdfclown</groupId>
               <artifactId>pdfclown-common-util</artifactId>
-              <version>${pdfclown-common.version}</version>
+              <version>${private.pdfclown-common.version}</version>
             </dependency>
           </dependencies>
         </plugin>
@@ -586,7 +587,7 @@
                   <artifactItem>
                     <groupId>org.pdfclown</groupId>
                     <artifactId>pdfclown-common-build</artifactId>
-                    <version>${pdfclown-common.version}</version>
+                    <version>${private.pdfclown-common.version}</version>
                     <includes>${internal.assemblies.resource.base}/*.xml</includes>
                     <outputDirectory>${internal.assemblies.basedir}</outputDirectory>
                   </artifactItem>
@@ -811,8 +812,10 @@
 
               NOTE: Unfortunately, current maven-javadoc-plugin implementation (3.10.1)
               doesn't support taglet auto-detection when taglet hierarchies span multiple
-              artifacts (see <https://issues.apache.org/jira/browse/MJAVADOC-745>), so we are
-              forced to explicitly list each and every taglet class.
+              artifacts (see [1]), so we are forced to explicitly list each and every taglet class.
+
+              [1] https://github.com/apache/maven-javadoc-plugin/pull/1506
+
               TODO: When this limitation is fixed, replace explicit definitions with this:
                 <tagletArtifacts>
                   <tagletArtifact>
@@ -1031,12 +1034,12 @@ ${buildTimestamp} (${git.commit.id.describe})</span>
               <link>
                 <groupId>org.pdfclown</groupId>
                 <artifactId>pdfclown-common-build</artifactId>
-                <url>https://javadoc.io/doc/org.pdfclown/pdfclown-common-build/${pdfclown-common.version}</url>
+                <url>https://javadoc.io/doc/org.pdfclown/pdfclown-common-build/${revision}</url>
               </link>
               <link>
                 <groupId>org.pdfclown</groupId>
                 <artifactId>pdfclown-common-util</artifactId>
-                <url>https://javadoc.io/doc/org.pdfclown/pdfclown-common-util/${pdfclown-common.version}</url>
+                <url>https://javadoc.io/doc/org.pdfclown/pdfclown-common-util/${revision}</url>
               </link>
               <link>
                 <groupId>org.skyscreamer</groupId>
@@ -1986,7 +1989,7 @@ org.pdfclown.common.build.Builds.runScript("${private.buildResourcesDir}/org/pdf
       <!--
         LOCAL ARTIFACT PROFILE
 
-        Local artifacts are installed but NOT published. Within a reactor,  based on their packaging
+        Local artifacts are installed but NOT published. Within a reactor, based on their packaging
         type:
           - if POM: they may be ancestors of other local (or internal) POMs only, and of any JAR
             artifact (NOTE: since jar artifacts' own POMs are flattened (see `@jar` profile),

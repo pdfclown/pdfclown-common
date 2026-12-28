@@ -90,7 +90,7 @@
     <dependency>
       <groupId>org.pdfclown</groupId>
       <artifactId>pdfclown-common-build</artifactId>
-      <version>${pdfclown-common.version}</version>
+      <version>${private.pdfclown-common.version}</version>
       <exclusions>
         <exclusion>
           <!--

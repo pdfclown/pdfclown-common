@@ -46,6 +46,7 @@
     <dependency>
       <groupId>org.pdfclown</groupId>
       <artifactId>pdfclown-common-util</artifactId>
+      <version>${revision}</version>
     </dependency>
 
     <!-- Language -->

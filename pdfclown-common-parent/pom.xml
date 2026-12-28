@@ -63,6 +63,7 @@
   <build>
     <plugins>
       <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-jar-plugin</artifactId>
         <configuration>
           <archive>
@@ -70,6 +71,24 @@
               <Automatic-Module-Name>${projectJpmsName}</Automatic-Module-Name>
             </manifestEntries>
           </archive>
+        </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <configuration>
+          <offlineLinks>
+            <!-- NOTE: While building, the project's Javadoc files are, obviously, not published
+              yet; in order to generate correct cross-reference links between project modules,
+              offline links remap the corresponding online links (`dependencyLinks/link/url`,
+              matched by `offlineLinks/link/url`) to the local path where Javadoc files are
+              generated (`offlineLinks/link/location`) -->
+            <link>
+              <url>https://javadoc.io/doc/org.pdfclown/pdfclown-common-util/${project.version}</url>
+              <location>${maven.multiModuleProjectDirectory}/pdfclown-common-util/target/reports/apidocs</location>
+            </link>
+          </offlineLinks>
         </configuration>
       </plugin>
     </plugins>
