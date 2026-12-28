@@ -6,10 +6,13 @@
   CHANGES TO THE ORIGINAL FILE
   SPDX-FileCopyrightText: 2025-2026 Stefano Chizzolini and contributors
   SPDX-License-Identifier: MIT
-  TEMPLATE-VERSION: 1.0 (2026-11-22)
+  TEMPLATE-VERSION: 1.1 (2026-12-28)
   Changes:
   - sorting: entries within each change type are sorted by scope, followed by unscoped entries
     sorted by message, case-insensitively.
+    Dependency bumps ("bump <name> from <old> to <new>") are sorted by name, then by new version,
+    highest first. Numbers within versions are compared numerically, and a hyphenated qualifier
+    (for example, "-rc1" or "-SNAPSHOT") ranks below the same version without it.
     NOTE: scoped and unscoped entries are handled separately because Jinja's `sort` cannot compare
     None with a string.
   - grouping by scope: each scope is rendered once as a top-level bullet ("- **scope**:"), with its
@@ -43,6 +46,37 @@
 {%- endfor -%}
 {{ m.text }}
 {%- endmacro %}
+{#- Primary sort key: "bump <name>" for dependency bumps, the whole message otherwise. #}
+{% macro name_key(message) -%}
+{%- set w = (message or "").split() -%}
+{%- if w|length >= 6 and w[0]|lower == "bump" and w[2] == "from" and w[4] == "to" -%}
+bump {{ w[1] }}
+{%- else -%}
+{{ message or "" }}
+{%- endif -%}
+{%- endmacro %}
+
+{#- Secondary sort key (dependency bumps only): the new version, with each number zero-padded so
+    that text comparison matches numeric comparison. "-" becomes " ", which sorts before the "!"
+    terminator, which in turn sorts before "."; hence 1.0-rc1 < 1.0 < 1.0.1. #}
+{% macro version_key(message) -%}
+{%- set w = (message or "").split() -%}
+{%- if w|length >= 6 and w[0]|lower == "bump" and w[2] == "from" and w[4] == "to" -%}
+{%- set v = namespace(key="", num="") -%}
+{%- for c in w[5] ~ "!" -%}
+{%- if c in "0123456789" -%}
+{%- set v.num = v.num ~ c -%}
+{%- else -%}
+{%- if v.num -%}
+{%- set v.key = v.key ~ ("%020d" % (v.num|int)) -%}
+{%- set v.num = "" -%}
+{%- endif -%}
+{%- set v.key = v.key ~ (" " if c == "-" else c) -%}
+{%- endif -%}
+{%- endfor -%}
+{{ v.key }}
+{%- endif -%}
+{%- endmacro %}
 {% for entry in tree %}
 
 ## {{ entry.version }}{% if entry.date %} ({{ entry.date }}){% endif %}
@@ -53,8 +87,14 @@
 ### {{ change_key }}
 {% endif %}
 
-{% set scoped = changes | selectattr("scope") | sort(attribute="scope,message", case_sensitive=false) %}
-{% set unscoped = changes | rejectattr("scope") | sort(attribute="message", case_sensitive=false) %}
+{% set rows = [] %}
+{% for change in changes %}
+{% set _ = rows.append([change.scope or "", name_key(change.message), version_key(change.message), change]) %}
+{% endfor %}
+{# Jinja's sort is stable: order by version (descending) first, then by scope and name. #}
+{% set ordered = rows | sort(attribute="2", reverse=true) | sort(attribute="0,1") | map(attribute="3") | list %}
+{% set scoped = ordered | selectattr("scope") %}
+{% set unscoped = ordered | rejectattr("scope") %}
 {% set ns = namespace(scope="", seen=[]) %}
 {% for change in scoped %}
 {% set id = (change.scope | lower) ~ "|" ~ change.message %}
