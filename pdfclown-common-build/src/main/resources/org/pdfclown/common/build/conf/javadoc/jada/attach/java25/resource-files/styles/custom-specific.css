@@ -287,10 +287,3 @@ div.main-grid {
 footer hr {
   display: none;
 }
-
-/*
-  TODO: temporary fix until jada 0.6.0 is available
- */
-section#class-description > div.horizontal-scroll {
-  white-space: normal !important;
-}
