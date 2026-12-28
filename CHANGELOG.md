@@ -1,3 +1,53 @@
+## v0.11.0 (2026-12-28)
+
+### BREAKING CHANGE
+
+- `@internal-pom` profile and `.profile.internal-pom` activation file renamed as `@internal` and `.profile.internal`, respectively
+
+### Feat
+
+- **base**:
+  - add `@full-pom` profile
+  - add support to private property flattening (`@full-pom` profile)
+- **build**:
+  - add CSS stylesheet for Javadoc 25
+- **super**:
+  - improve restricted deployment profiles
+- **util**:
+  - add `Clis::parseLocation`
+  - improve class name utilities (`Objects`)
+
+### Fix
+
+- **base**:
+  - enable javadoc (`@internal` profile)
+  - fix main jar links from test-jar javadoc
+- **build**:
+  - improve javadoc CSS
+  - improve javadoc CSS/2
+  - improve log messages (`flatten-parent-pom` script)
+  - support projects without third-party assets (`check-reuse` script)
+- **deps**:
+  - bump com.github.javaparser:javaparser-core from 3.28.2 to 3.29.0 (#228)
+  - bump errorprone.version from 2.53.0 to 2.54.0 (#234)
+  - bump groovy.version from 6.0.1 to 6.0.2 (#236)
+  - bump io.github.classgraph:classgraph from 4.8.200 to 4.8.201 (#224)
+  - bump io.github.git-commit-id:git-commit-id-maven-plugin from 10.0.1 to 10.0.2 (#226)
+  - bump io.github.git-commit-id:git-commit-id-maven-plugin from 10.0.2 to 10.1.0 (#229)
+  - bump io.github.git-commit-id:git-commit-id-maven-plugin from 10.1.0 to 10.1.1 (#237)
+  - bump jada.version from 0.4.1 to 0.5.0
+  - bump jada.version from 0.5.0 to 0.6.0
+  - bump maven.version from 3.10.2 to 3.10.3 (#227)
+  - bump me.fabriciorby:maven-surefire-junit5-tree-reporter from 2.2.0 to 2.2.1 (#232)
+  - bump org.apache.maven.plugins:maven-failsafe-plugin from 3.6.1 to 3.7.0 (#231)
+  - bump org.apache.maven.plugins:maven-surefire-plugin from 3.6.1 to 3.7.0 (#233)
+  - bump org.codehaus.mojo:license-maven-plugin from 2.10.0 to 2.10.1 (#225)
+
+### Refactor
+
+- **build**:
+  - update javadoc resource layout to JDK 25
+
 ## v0.10.0 (2026-12-09)
 
 ### BREAKING CHANGE
