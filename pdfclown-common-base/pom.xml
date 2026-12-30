@@ -24,18 +24,18 @@
   <description>Build configuration for pdfClown.org projects.</description>
 
   <properties>
-    <!-- Self-version to provide inheriting projects a handle to reference corresponding
-      dependencies -->
+    <!-- Self-version to provide inheriting projects a handle to reference this project's
+      artifacts -->
     <pdfclown-common.version>${revision}</pdfclown-common.version>
 
-    <!-- Assembly unpacking -->
-    <internal.assemblies.basedir>${maven.multiModuleProjectDirectory}/target/assemblies</internal.assemblies.basedir>
-    <internal.assemblies.unpack.skip>false</internal.assemblies.unpack.skip>
-
-    <!-- Suppress local resources path (switch to common resources from classpath) -->
-    <private.buildResourcesDir
+    <!-- Suppress local path for classpath-enabled common resources (switch to classpath) -->
+    <private.pdfclown-common.classpath-resources.dir
         combine.self="override"/>
-    <!-- Flatten dependency version -->
+    <!-- Flatten to the unpacking directory -->
+    <private.pdfclown-common.resources.dir.rel>target/pdfclown-common-build</private.pdfclown-common.resources.dir.rel>
+    <!-- Activate common resources' unpacking -->
+    <private.pdfclown-common.unpack.skip>false</private.pdfclown-common.unpack.skip>
+    <!-- Flatten build dependency version -->
     <private.pdfclown-common.version>${revision}</private.pdfclown-common.version>
   </properties>
 

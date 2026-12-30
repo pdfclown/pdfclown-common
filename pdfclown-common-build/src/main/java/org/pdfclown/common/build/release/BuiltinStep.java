@@ -108,16 +108,24 @@ public enum BuiltinStep implements Step {
           javaArg("enforcer.failFast", "true")),
       $.getBaseDir()), true),
   /**
-   * Updates the changelog file with release version changes.
+   * Prepares the project for release.
    * <p>
-   * REQUIRES Python 3.13+ and {@code commitizen} 4.10+ package.
+   * Launches Maven initialization ({@code initialize} phase) with the specified
+   * {@linkplain ReleaseManager#getPreparationProfiles() profiles}.
    * </p>
+   *
+   * @apiNote Useful for tasks like changelog file update.
    */
-  RELEASE_CHANGELOG_UPDATE($ -> executeElseThrow(
-      List.of("cz", "changelog",
-          "--unreleased-version", $.getReleaseTag(),
-          "--incremental"),
-      $.getBaseDir())),
+  RELEASE_PREPARE($ -> {
+    /*
+    NOTE: Runs only if any preparation profile is specified (it wouldn't make sense to run a generic initialization).
+     */
+    if (!$.getPreparationProfiles().isEmpty()) {
+      executeElseThrow(
+          $.getMavenCommand("clean", "initialize", "-P" + $.getPreparationProfiles()),
+          $.getBaseDir());
+    }
+  }),
   /**
    * Commits to the local SCM repository the changes done to prepare the release, and tags them.
    * <p>
@@ -171,8 +179,18 @@ public enum BuiltinStep implements Step {
   /**
    * Publishes the project artifacts to the central repository.
    * <p>
+   * Mimics <a href=
+   * "https://maven.apache.org/components/maven-release-archives/maven-release-3.1.1/maven-release-manager/apidocs/org/apache/maven/shared/release/phase/RunPerformGoalsPhase.html"><code>run-perform-goals</code>
+   * phase</a> of Maven Release Manager.
+   * </p>
+   * <p>
+   * Launches Maven artifact deployment ({@code deploy} phase) with the specified
+   * {@linkplain ReleaseManager#getDeploymentProfiles() profiles}.
+   * </p>
+   * <p>
    * If {@link ReleaseManager#isRemotePushEnabled() ReleaseManager.remotePushEnabled} is false, the
-   * artifacts are installed locally instead.
+   * artifacts are installed locally instead, with the corresponding
+   * {@linkplain ReleaseManager#getInstallationProfiles() profiles}.
    * </p>
    */
   DEPLOY($ -> executeElseThrow(

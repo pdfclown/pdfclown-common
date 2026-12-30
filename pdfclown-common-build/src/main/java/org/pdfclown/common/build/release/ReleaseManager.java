@@ -121,6 +121,7 @@ public class ReleaseManager {
   private boolean dryRun;
   private String installationProfiles = EMPTY;
   private final String mavenExec;
+  private String preparationProfiles = EMPTY;
   private String releaseBranchStartPoint = EMPTY;
   private final String releaseTag;
   private final String releaseVersion;
@@ -255,6 +256,15 @@ public class ReleaseManager {
   }
 
   /**
+   * Build profiles to activate on release preparation.
+   *
+   * @return Comma-separated list.
+   */
+  public String getPreparationProfiles() {
+    return preparationProfiles;
+  }
+
+  /**
    * SCM reference to the commit the release branch is created from.
    * <p>
    * Typically a branch, either default (current version line) or specific to an older version line
@@ -348,6 +358,14 @@ public class ReleaseManager {
    */
   public ReleaseManager setInstallationProfiles(String value) {
     installationProfiles = checkProfiles(value);
+    return this;
+  }
+
+  /**
+   * Sets {@link #getPreparationProfiles() preparationProfiles}.
+   */
+  public ReleaseManager setPreparationProfiles(String value) {
+    preparationProfiles = value;
     return this;
   }
 
