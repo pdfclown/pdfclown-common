@@ -1,3 +1,20 @@
+## v0.12.0 (2026-12-30)
+
+### BREAKING CHANGE
+
+- - `BuiltinStep.RELEASE_CHANGELOG_UPDATE` replaced by `RELEASE_PREPARE`
+  - custom CHANGELOG template moved to common resources (local configuration now ignored)
+
+### Feat
+
+- **build**:
+  - generalize release preparation step (`BuiltinStep.RELEASE_PREPARE`)
+
+### Fix
+
+- **build**:
+  - run `BuiltinStep.RELEASE_PREPARE` on root project only
+
 ## v0.11.0 (2026-12-28)
 
 ### BREAKING CHANGE
