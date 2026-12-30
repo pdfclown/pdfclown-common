@@ -122,7 +122,7 @@ public enum BuiltinStep implements Step {
      */
     if (!$.getPreparationProfiles().isEmpty()) {
       executeElseThrow(
-          $.getMavenCommand("clean", "initialize", "-P" + $.getPreparationProfiles()),
+          $.getMavenCommand("clean", "initialize", "-N", "-P" + $.getPreparationProfiles()),
           $.getBaseDir());
     }
   }),
